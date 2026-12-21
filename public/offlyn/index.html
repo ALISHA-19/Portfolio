@@ -122,33 +122,39 @@ a { color: inherit; }
 .pls { position: relative; padding-left: 34px; }
 .pls::before { content: ''; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: #221E2C; }
 .pls::after { content: ''; position: absolute; left: 9px; top: 10px; width: 3px; height: var(--fill, 0%); max-height: calc(100% - 20px); border-radius: 3px; background: linear-gradient(#9B7BFF, #FF7A59, #FFC94D, #CDF56B, #6D3BFC, #fff); transition: height .5s ease-out; }
-.pl { position: relative; display: grid; grid-template-columns: 250px minmax(0, 1fr) 250px; gap: 30px; padding: 34px 0; border-top: 1px solid rgba(255,255,255,.07); }
-.pl::before { content: ''; position: absolute; left: -32px; top: 46px; width: 16px; height: 16px; border-radius: 50%; background: #221E2C; border: 3px solid var(--ink-bg, #0B0A10); transition: background .3s, box-shadow .3s; }
+.pl { position: relative; display: grid; grid-template-columns: 200px minmax(0, 1.25fr) minmax(0, 1fr) 180px; gap: 26px; align-items: start; padding: 24px 0; border-top: 1px solid rgba(255,255,255,.07); }
+.pl::before { content: ''; position: absolute; left: -32px; top: 34px; width: 16px; height: 16px; border-radius: 50%; background: #221E2C; border: 3px solid #0B0A10; transition: background .3s, box-shadow .3s; }
 .pl.in::before { background: var(--c); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 25%, transparent), 0 0 24px var(--c); }
 .pl-h { display: grid; align-content: start; gap: 6px; }
-.pl-n { font-size: 13px; font-weight: 800; color: var(--c); letter-spacing: .1em; }
-.pl-h h3 { font-size: clamp(40px, 3.9vw, 54px); font-weight: 900; letter-spacing: -.05em; line-height: .9; color: var(--c); opacity: .15; transform: translateX(-24px); transition: opacity .5s, transform .6s cubic-bezier(.2,.9,.2,1); }
+.pl-n { font-size: 12px; font-weight: 800; color: var(--c); letter-spacing: .1em; }
+.pl-h h3 { font-size: clamp(34px, 3.2vw, 44px); font-weight: 900; letter-spacing: -.05em; line-height: .9; color: var(--c); opacity: .15; transform: translateX(-24px); transition: opacity .5s, transform .6s cubic-bezier(.2,.9,.2,1); }
 .pl.in h3 { opacity: 1; transform: none; }
-.pl-with { justify-self: start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 800; color: #fff; padding: 6px 11px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--c); opacity: 0; transform: translateY(8px); transition: opacity .4s 1.1s, transform .4s 1.1s; }
+.pl-with { justify-self: start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 800; color: #fff; padding: 5px 10px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--c); margin-top: 4px; opacity: 0; transform: translateY(8px); transition: opacity .4s .9s, transform .4s .9s; }
 .pl-with i { font-style: normal; font-weight: 700; color: var(--c); }
 .pl.in .pl-with { opacity: 1; transform: none; }
-.pl-cov { justify-self: start; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: #1D1A26; color: var(--mute); }
-.ask { font-size: 15px; line-height: 1.5; color: #8C879C; padding-left: 14px; border-left: 3px solid #2C2638; margin-bottom: 20px; opacity: 0; transition: opacity .5s .15s; }
-.ask em { display: block; font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #5E5870; margin-bottom: 4px; }
+.ask { font-size: 14px; color: #8C879C; margin-bottom: 12px; opacity: 0; transition: opacity .5s .15s; }
+.ask::before { content: 'JD: '; font-weight: 800; color: #5E5870; letter-spacing: .04em; }
 .pl.in .ask { opacity: 1; }
 .give-h { font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--c); margin-bottom: 10px; }
-.give { list-style: none; display: grid; gap: 10px; }
-.give li { position: relative; padding-left: 32px; font-size: 17px; font-weight: 700; line-height: 1.35; opacity: 0; transform: translateX(-26px); transition: opacity .4s, transform .5s cubic-bezier(.2,.9,.2,1); transition-delay: calc(.35s + var(--i) * .14s); }
-.give li::before { content: '✓'; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: var(--ink); font-size: 12px; font-weight: 900; display: grid; place-items: center; transform: scale(0); transition: transform .4s cubic-bezier(.34,1.56,.64,1); transition-delay: calc(.45s + var(--i) * .14s); }
+.give { list-style: none; display: grid; gap: 8px; }
+.give li { position: relative; padding-left: 30px; font-size: 16px; font-weight: 700; line-height: 1.3; opacity: 0; transform: translateX(-26px); transition: opacity .4s, transform .5s cubic-bezier(.2,.9,.2,1); transition-delay: calc(.3s + var(--i) * .12s); }
+.give li::before { content: '✓'; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--c); color: var(--ink); font-size: 11px; font-weight: 900; display: grid; place-items: center; transform: scale(0); transition: transform .4s cubic-bezier(.34,1.56,.64,1); transition-delay: calc(.4s + var(--i) * .12s); }
 .pl.in .give li { opacity: 1; transform: none; }
 .pl.in .give li::before { transform: none; }
-.pr { align-self: start; border-radius: 22px; padding: 20px 20px 18px; background: var(--c); color: var(--ink); display: grid; gap: 6px; transform: rotate(-4deg) scale(.6); opacity: 0; transition: transform .5s cubic-bezier(.34,1.56,.64,1) .9s, opacity .3s .9s; box-shadow: 0 20px 50px -18px var(--c); }
+.track { display: grid; gap: 8px; align-content: start; padding: 14px 16px; border-radius: 18px; background: #15131C; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+.track .give-h { margin-bottom: 2px; }
+.mx { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: #E4E0EE; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; transition-delay: calc(.7s + var(--i) * .15s); }
+.pl.in .mx { opacity: 1; transform: none; }
+.mx svg { width: 34px; height: 16px; flex: none; }
+.mx path { fill: none; stroke: var(--c); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s ease; transition-delay: calc(.9s + var(--i) * .15s); }
+.pl.in .mx path { stroke-dashoffset: 0; }
+.pr { align-self: start; border-radius: 18px; padding: 14px 16px; background: var(--c); color: var(--ink); display: grid; gap: 3px; transform: rotate(-4deg) scale(.6); opacity: 0; transition: transform .5s cubic-bezier(.34,1.56,.64,1) .8s, opacity .3s .8s; box-shadow: 0 16px 40px -18px var(--c); }
 .pl.in .pr { transform: rotate(-2deg); opacity: 1; }
 .pl:nth-child(even).in .pr { transform: rotate(2deg); }
-.pr small { font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; opacity: .65; }
-.pr b { font-size: 58px; font-weight: 900; letter-spacing: -.06em; line-height: .9; }
-.pr span { font-size: 14px; font-weight: 700; line-height: 1.3; }
-.pr em { font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+.pr small { font-size: 9.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; opacity: .65; }
+.pr b { font-size: 40px; font-weight: 900; letter-spacing: -.06em; line-height: .95; }
+.pr span { font-size: 13px; font-weight: 700; line-height: 1.25; }
+.pr em { font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
 
 /* the twist: team layer */
 .teamline { font-size: clamp(15px, 1.5vw, 19px); font-weight: 700; color: var(--lime); margin-top: 10px; max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-8px); transition: opacity .5s, transform .5s, max-height .5s; }
@@ -289,11 +295,14 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 
 @media (max-width: 900px) {
   .t-grid, .calc { grid-template-columns: 1fr; }
-  .pl { grid-template-columns: 1fr; gap: 16px; padding: 28px 0; }
-  .pl-h { grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; }
-  .pl-h .pl-cov, .pl-h .pl-with { grid-column: 1 / -1; }
-  .pr { justify-self: start; max-width: 320px; }
-  .give li { font-size: 16px; }
+  .pl { grid-template-columns: 1fr 1fr; }
+  .pl { grid-template-columns: 1fr 1fr; gap: 14px; padding: 22px 0; }
+  .pl-h, .pl-b { grid-column: 1 / -1; }
+  .pl-h { grid-template-columns: auto auto 1fr; align-items: baseline; column-gap: 10px; }
+  .pl-with { justify-self: end; }
+  .track { padding: 12px; } .mx { font-size: 12.5px; gap: 6px; } .mx svg { width: 24px; }
+  .pr { padding: 12px; } .pr b { font-size: 32px; }
+  .give li { font-size: 15px; }
   .cov { top: 50px; gap: 10px; padding: 8px 12px; }
   .cov-bar i { width: 9px; height: 9px; }
   .cov-t { font-size: 10px; }
@@ -387,34 +396,40 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   <div class="cov" id="cov" aria-live="polite"><span class="cov-t">JD covered</span><span class="cov-bar" id="covbar"></span><b id="covn">0/16</b></div>
   <div class="pls" id="pls">
     <article class="pl" data-lines="2" style="--c:#9B7BFF;--ink:#0B0A10">
-      <div class="pl-h"><span class="pl-n">01</span><h3>Find</h3><span class="pl-cov">covers 2 JD lines</span><span class="pl-with"><i>with</i>Product (data)</span></div>
-      <div class="pl-b"><p class="ask"><em>The JD asks</em>Map host supply across neighbourhoods, categories and competitor platforms. Use data to find the gaps.</p><p class="give-h">What I’ll deliver</p><ul class="give"><li style="--i:0">Live gap map for every city</li><li style="--i:1">Prospect list, refreshed weekly</li><li style="--i:2">Targets where the gaps are biggest</li></ul></div>
-      <div class="pr"><small>Done it before</small><b>1st</b><span>funnel dashboard at the company, built from scattered data</span><em>DivineAPI</em></div>
+      <div class="pl-h"><span class="pl-n">01</span><h3>Find</h3><span class="pl-with"><i>with</i>Product</span></div>
+      <div class="pl-b"><p class="ask">Map supply, find the gaps.</p><ul class="give"><li style="--i:0">Live gap map per city</li><li style="--i:1">Weekly prospect list</li><li style="--i:2">Targets on the biggest gaps</li></ul></div>
+      <div class="track"><p class="give-h">We’ll track</p><span class="mx" style="--i:0"><svg viewBox="0 0 40 16" aria-hidden="true"><path pathLength="1" d="M1 14 L10 10 L17 12 L26 6 L39 2"/></svg>Gaps filled a month</span><span class="mx" style="--i:1"><svg viewBox="0 0 40 16" aria-hidden="true"><path pathLength="1" d="M1 14 L10 10 L17 12 L26 6 L39 2"/></svg>Prospects in pipeline</span></div>
+      <div class="pr"><small>Done before</small><b>1st</b><span>funnel dashboard</span><em>DivineAPI</em></div>
     </article>
     <article class="pl" data-lines="2" style="--c:#FF7A59;--ink:#0B0A10">
-      <div class="pl-h"><span class="pl-n">02</span><h3>Sign</h3><span class="pl-cov">covers 2 JD lines</span><span class="pl-with"><i>with</i>Founders (targets)</span></div>
-      <div class="pl-b"><p class="ask"><em>The JD asks</em>Outreach through DMs, calls, referrals and meetings. Run campaigns to move hosts over from other platforms.</p><p class="give-h">What I’ll deliver</p><ul class="give"><li style="--i:0">Daily DMs, calls and walk-ins</li><li style="--i:1">0% switch kit, first listing done together</li><li style="--i:2">First chat → first event, tracked</li></ul></div>
-      <div class="pr"><small>Done it before</small><b data-to="4">4</b><span>markets brought onto one standard, when each team wanted its own rules</span><em>S&amp;P Global</em></div>
+      <div class="pl-h"><span class="pl-n">02</span><h3>Sign</h3><span class="pl-with"><i>with</i>Founders</span></div>
+      <div class="pl-b"><p class="ask">Outreach, and switch hosts over.</p><ul class="give"><li style="--i:0">Daily DMs, calls, walk-ins</li><li style="--i:1">0% switch kit</li><li style="--i:2">First listing done together</li></ul></div>
+      <div class="track"><p class="give-h">We’ll track</p><span class="mx" style="--i:0"><svg viewBox="0 0 40 16" aria-hidden="true"><path pathLength="1" d="M1 14 L10 10 L17 12 L26 6 L39 2"/></svg>Hosts signed a week</span><span class="mx" style="--i:1"><svg viewBox="0 0 40 16" aria-hidden="true"><path pathLength="1" d="M1 14 L10 10 L17 12 L26 6 L39 2"/></svg>Days: first chat → first event</span></div>
+      <div class="pr"><small>Done before</small><b data-to="4">4</b><span>markets aligned</span><em>S&amp;P Global</em></div>
     </article>
     <article class="pl" data-lines="1" style="--c:#FFC94D;--ink:#0B0A10">
-      <div class="pl-h"><span class="pl-n">03</span><h3>Activate</h3><span class="pl-cov">covers 1 JD line</span><span class="pl-with"><i>with</i>Product (listing tools)</span></div>
-      <div class="pl-b"><p class="ask"><em>The JD asks</em>Onboard new hosts and get them listing recurring events, not just one-offs.</p><p class="give-h">What I’ll deliver</p><ul class="give"><li style="--i:0">Launch kit for every new host</li><li style="--i:1">Recurring slot from day one</li><li style="--i:2">Check-in after event 1</li></ul></div>
-      <div class="pr"><small>Done it before</small><b data-to="18" data-pre="−" data-suf="%">−18%</b><span>drop-off from activation to conversion</span><em>S&amp;P Global</em></div>
+      <div class="pl-h"><span class="pl-n">03</span><h3>Activate</h3><span class="pl-with"><i>with</i>Product</span></div>
+      <div class="pl-b"><p class="ask">Recurring events, not one-offs.</p><ul class="give"><li style="--i:0">Launch kit for every host</li><li style="--i:1">Recurring slot from day one</li><li style="--i:2">Check-in after event 1</li></ul></div>
+      <div class="track"><p class="give-h">We’ll track</p><span class="mx" style="--i:0"><svg viewBox="0 0 40 16" aria-hidden="true"><path pathLength="1" d="M1 14 L10 10 L17 12 L26 6 L39 2"/></svg>Hosts live within 14 days</span><span class="mx" style="--i:1"><svg viewBox="0 0 40 16" aria-hidden="true"><path pathLength="1" d="M1 14 L10 10 L17 12 L26 6 L39 2"/></svg>Share of recurring hosts</span></div>
+      <div class="pr"><small>Done before</small><b data-to="18" data-pre="−" data-suf="%">−18%</b><span>drop-off</span><em>S&amp;P Global</em></div>
     </article>
     <article class="pl" data-lines="4" style="--c:#CDF56B;--ink:#0B0A10">
-      <div class="pl-h"><span class="pl-n">04</span><h3>Keep</h3><span class="pl-cov">covers 4 JD lines</span><span class="pl-with"><i>with</i>Product + Brands</span></div>
-      <div class="pl-b"><p class="ask"><em>The JD asks</em>Build real relationships, run check-ins and monthly feedback, re-engage quiet hosts, keep top hosts exclusive, and make brand activations go smoothly.</p><p class="give-h">What I’ll deliver</p><ul class="give"><li style="--i:0">At their events, every week</li><li style="--i:1">Monthly feedback → Product &amp; Brands</li><li style="--i:2">Win back quiet hosts</li><li style="--i:3">Brand deals first for top hosts</li></ul></div>
-      <div class="pr"><small>Done it before</small><b data-to="60" data-suf="+">60+</b><span>tailored re-engagement messages for inactive users</span><em>DivineAPI</em></div>
+      <div class="pl-h"><span class="pl-n">04</span><h3>Keep</h3><span class="pl-with"><i>with</i>Product + Brands</span></div>
+      <div class="pl-b"><p class="ask">Relationships, feedback, win-backs.</p><ul class="give"><li style="--i:0">At their events, weekly</li><li style="--i:1">Monthly feedback → Product &amp; Brands</li><li style="--i:2">Brand deals first for top hosts</li></ul></div>
+      <div class="track"><p class="give-h">We’ll track</p><span class="mx" style="--i:0"><svg viewBox="0 0 40 16" aria-hidden="true"><path pathLength="1" d="M1 14 L10 10 L17 12 L26 6 L39 2"/></svg>90-day host retention</span><span class="mx" style="--i:1"><svg viewBox="0 0 40 16" aria-hidden="true"><path pathLength="1" d="M1 14 L10 10 L17 12 L26 6 L39 2"/></svg>Quiet hosts won back</span></div>
+      <div class="pr"><small>Done before</small><b data-to="60" data-suf="+">60+</b><span>re-engagement messages</span><em>DivineAPI</em></div>
     </article>
     <article class="pl" data-lines="4" style="--c:#6D3BFC;--ink:#FFFFFF">
-      <div class="pl-h"><span class="pl-n">05</span><h3>Multiply</h3><span class="pl-cov">covers 4 JD lines</span><span class="pl-with"><i>with</i>Brands + communities</span></div>
-      <div class="pl-b"><p class="ask"><em>The JD asks</em>Build a host referral loop, venue tie-ups, partnerships with communities and creators, and host meetups and masterclasses.</p><p class="give-h">What I’ll deliver</p><ul class="give"><li style="--i:0">Host referral rewards</li><li style="--i:1">Venue tie-ups</li><li style="--i:2">Clubs &amp; creators → first event</li><li style="--i:3">Monthly meetup + masterclass</li></ul></div>
-      <div class="pr"><small>Done it before</small><b data-to="15" data-suf="+">15+</b><span>events run with faculty and outside institutions, +30% participation</span><em>Fergusson College</em></div>
+      <div class="pl-h"><span class="pl-n">05</span><h3>Multiply</h3><span class="pl-with"><i>with</i>Brands</span></div>
+      <div class="pl-b"><p class="ask">Referrals, venues, communities, meetups.</p><ul class="give"><li style="--i:0">Host referral rewards</li><li style="--i:1">Venue &amp; creator tie-ups</li><li style="--i:2">Monthly host meetup</li></ul></div>
+      <div class="track"><p class="give-h">We’ll track</p><span class="mx" style="--i:0"><svg viewBox="0 0 40 16" aria-hidden="true"><path pathLength="1" d="M1 14 L10 10 L17 12 L26 6 L39 2"/></svg>New hosts via referral</span><span class="mx" style="--i:1"><svg viewBox="0 0 40 16" aria-hidden="true"><path pathLength="1" d="M1 14 L10 10 L17 12 L26 6 L39 2"/></svg>Venue partners live</span></div>
+      <div class="pr"><small>Done before</small><b data-to="15" data-suf="+">15+</b><span>partner events</span><em>Fergusson College</em></div>
     </article>
     <article class="pl" data-lines="3" style="--c:#FFFFFF;--ink:#0B0A10">
-      <div class="pl-h"><span class="pl-n">06</span><h3>Scale</h3><span class="pl-cov">covers 3 JD lines</span><span class="pl-with"><i>with</i>The whole team, weekly</span></div>
-      <div class="pl-b"><p class="ask"><em>The JD asks</em>Test fast, build a repeatable supply framework, track host and event numbers per city, keep the CRM clean, and share progress weekly.</p><p class="give-h">What I’ll deliver</p><ul class="give"><li style="--i:0">Weekly test: keep or kill</li><li style="--i:1">City dashboard + clean CRM</li><li style="--i:2">Weekly update to the team</li><li style="--i:3">City-launch playbook</li></ul></div>
-      <div class="pr"><small>Done it before</small><b data-to="12" data-pre="+" data-suf="%">+12%</b><span>conversion from an experiment roadmap</span><em>WNS</em></div>
+      <div class="pl-h"><span class="pl-n">06</span><h3>Scale</h3><span class="pl-with"><i>with</i>Whole team</span></div>
+      <div class="pl-b"><p class="ask">Test, track, build the playbook.</p><ul class="give"><li style="--i:0">Weekly test: keep or kill</li><li style="--i:1">Dashboard, CRM, weekly update</li><li style="--i:2">City-launch playbook</li></ul></div>
+      <div class="track"><p class="give-h">We’ll track</p><span class="mx" style="--i:0"><svg viewBox="0 0 40 16" aria-hidden="true"><path pathLength="1" d="M1 14 L10 10 L17 12 L26 6 L39 2"/></svg>Live hosts per city</span><span class="mx" style="--i:1"><svg viewBox="0 0 40 16" aria-hidden="true"><path pathLength="1" d="M1 14 L10 10 L17 12 L26 6 L39 2"/></svg>Events per week</span></div>
+      <div class="pr"><small>Done before</small><b data-to="12" data-pre="+" data-suf="%">+12%</b><span>conversion from tests</span><em>WNS</em></div>
     </article>
   </div>
 </section>
