@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alisha Chaudhari for Offlyn · Growth Manager, Hosts</title>
+<meta name="description" content="A host growth pitch for Offlyn by Alisha Chaudhari: what I'd bring, three plays I'd run first, a working host supply gap finder, and a 90-day plan.">
+<meta name="robots" content="noindex">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Borrows Offlyn's own palette: violet, lime, near-black and lavender, Inter with an italic serif accent. */
+:root {
+  --violet: #6D3BFC; --violet-2: #5A2BE6; --violet-lt: #EEE8FF; --lav: #F5F2FF; --lime: #CDF56B; --lime-2: #B9E84A;
+  --ink: #111014; --ink-2: #1C1A22; --line: #E4DFF2; --muted: #5E5A6B; --dark-line: #2E2B36;
+  --sky: #8EC9F2; --grass: #5DA03A; --grass-2: #3F7F27; --coral: #FF7A59; --sun: #FFC94D;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; --serif: 'Instrument Serif', Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 76px; }
+body { margin: 0; background: #fff; color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; font-feature-settings: 'tnum' 0; }
+a { color: inherit; }
+p, h1, h2, h3, figure, blockquote { margin: 0; }
+img, svg { display: block; max-width: 100%; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-inline: 28px; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+.dark :focus-visible, .violet :focus-visible { outline-color: var(--lime); }
+
+/* nav */
+nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.me { font-weight: 700; font-size: 17px; text-decoration: none; white-space: nowrap; letter-spacing: -.01em; }
+.me small { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 8px; }
+.me small i { font-family: var(--serif); font-size: 16px; color: var(--violet); }
+.links { display: flex; gap: 4px; margin-left: auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.links a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted); padding: 8px 12px; border-radius: 999px; white-space: nowrap; transition: color .2s, background .2s; }
+.links a:hover { color: var(--ink); }
+.links a.on { color: var(--violet); background: var(--violet-lt); }
+.btn { display: inline-flex; align-items: center; gap: 10px; background: var(--violet); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; padding: 13px 22px; border-radius: 999px; white-space: nowrap; border: 0; cursor: pointer; font-family: inherit; transition: background .2s, transform .2s, box-shadow .2s; }
+.btn:hover { background: var(--violet-2); transform: translateY(-2px); box-shadow: 0 14px 26px -12px rgba(109,59,252,.7); }
+.btn span { display: inline-block; transition: transform .25s; }
+.btn:hover span { transform: translateX(4px); }
+.btn.ghost { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: #fff; }
+nav .btn { padding: 9px 16px; font-size: 14px; }
+
+/* type */
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--violet); }
+.dark .eyebrow, .violet .eyebrow { color: var(--lime); }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(42px, 5.8vw, 74px); line-height: 1.02; }
+h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; }
+h3 { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; letter-spacing: -.02em; }
+h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; color: var(--violet); }
+.dark h2 em, .violet h2 em, .violet h1 em { color: var(--lime); }
+.lede { font-size: 19px; color: var(--muted); max-width: 60ch; }
+.dark .lede { color: #BDB8CC; }
+.violet .lede { color: #E3DAFF; }
+section { padding-block: 112px; }
+.head { display: grid; gap: 18px; margin-bottom: 56px; max-width: 820px; }
+
+/* hero: sky, sun and rolling hills, drawn here */
+.hero { position: relative; overflow: hidden; padding-block: 88px 0; background: linear-gradient(180deg, #E6F3FD 0%, #F4F9FF 48%, #fff 100%); }
+.hero .wrap { position: relative; z-index: 2; }
+.hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 340px; z-index: 0; pointer-events: none; }
+.hills .h1 { animation: hill 14s ease-in-out infinite alternate; }
+.hills .h2 { animation: hill 18s ease-in-out infinite alternate-reverse; }
+@keyframes hill { to { transform: translateX(-30px); } }
+.cloud { position: absolute; z-index: 0; pointer-events: none; opacity: .9; animation: cloud linear infinite; }
+.cloud.c1 { width: 170px; top: 90px; left: -200px; animation-duration: 70s; }
+.cloud.c2 { width: 120px; top: 210px; left: -200px; animation-duration: 95s; animation-delay: -40s; opacity: .7; }
+.cloud.c3 { width: 210px; top: 40px; left: -260px; animation-duration: 120s; animation-delay: -80s; opacity: .6; }
+@keyframes cloud { to { transform: translateX(calc(100vw + 300px)); } }
+.sunball { position: absolute; z-index: 0; right: 8%; top: 70px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle at 40% 40%, #FFE48A, var(--sun) 60%, #FFB020); box-shadow: 0 0 80px 30px rgba(255,201,77,.35); animation: glow 6s ease-in-out infinite; pointer-events: none; }
+@keyframes glow { 50% { box-shadow: 0 0 110px 44px rgba(255,201,77,.45); } }
+.hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+.hero h1 { max-width: 14ch; margin-top: 20px; }
+.hero .lede { margin-top: 24px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.hero .rise { animation: rise 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.hero h1 .w { display: inline-block; animation: wordup .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 55ms + .15s); }
+@keyframes wordup { from { opacity: 0; transform: translateY(.55em) rotate(4deg); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.hero h1.split em .w { font-family: var(--serif); }
+
+/* hero board: floating host-growth cards */
+.board { position: relative; height: 500px; transform: translate(calc(var(--mx, 0) * -16px), calc(var(--my, 0) * -12px)); transition: transform .4s ease-out; }
+.fc { position: absolute; background: #fff; border-radius: 18px; padding: 14px 16px; box-shadow: 0 26px 50px -24px rgba(17,16,20,.35), 0 0 0 1px rgba(17,16,20,.06); font-size: 13.5px; line-height: 1.4; animation: popin 1s cubic-bezier(.2,.8,.2,1) both, bob 7s ease-in-out infinite; animation-delay: var(--dl), calc(var(--dl) + 1s); --r: 0deg; }
+.fc b { display: block; font-size: 15px; }
+.fc .k { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+@keyframes popin { from { opacity: 0; transform: translateY(40px) rotate(0) scale(.9); } to { opacity: 1; transform: rotate(var(--r)); } }
+@keyframes bob { 0%, 100% { transform: rotate(var(--r)) translateY(0); } 50% { transform: rotate(var(--r)) translateY(-12px); } }
+.fc.map { left: 6%; top: 0; width: 64%; padding: 0; overflow: hidden; --r: -2deg; --dl: .3s; }
+.fc.map .mh { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.fc.map .mh span { font-size: 12px; color: var(--muted); }
+.fc.map svg { width: 100%; height: auto; }
+.pin { transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
+@keyframes ping { 0% { opacity: .9; transform: scale(.6); } 100% { opacity: 0; transform: scale(2.4); } }
+.fc.live { right: 0; top: 40px; width: 52%; --r: 3deg; --dl: .55s; }
+.fc.live .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1FB36B; margin-right: 6px; box-shadow: 0 0 0 4px rgba(31,179,107,.18); }
+.fc.quiet { left: 0; bottom: 70px; width: 50%; --r: -3deg; --dl: .8s; }
+.fc.quiet .bar { height: 8px; border-radius: 99px; background: var(--violet-lt); margin-top: 10px; overflow: hidden; }
+.fc.quiet .bar i { display: block; height: 100%; width: 78%; border-radius: 99px; background: linear-gradient(90deg, var(--violet), #A98BFF); transform-origin: left; animation: fill 2.2s cubic-bezier(.2,.8,.2,1) 1.6s both; }
+@keyframes fill { from { transform: scaleX(0); } }
+.fc.brand { right: 4%; bottom: 10px; width: 46%; background: var(--ink); color: #fff; --r: 2deg; --dl: 1.05s; }
+.fc.brand .k { color: var(--lime); }
+.badge { position: absolute; right: 10%; top: -14px; z-index: 3; display: flex; align-items: center; gap: 8px; background: var(--lime); color: var(--ink); font-size: 13.5px; font-weight: 700; padding: 9px 15px; border-radius: 999px; box-shadow: 0 16px 30px -14px rgba(17,16,20,.5); animation: popin .8s cubic-bezier(.34,1.56,.64,1) 1.2s both; --r: 4deg; }
+.badge i { width: 8px; height: 8px; border-radius: 50%; background: var(--violet); animation: ping2 1.8s ease-out infinite; }
+@keyframes ping2 { 0% { box-shadow: 0 0 0 0 rgba(109,59,252,.7); } 100% { box-shadow: 0 0 0 10px rgba(109,59,252,0); } }
+
+/* offer */
+.offer { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; margin-top: 70px; position: relative; z-index: 2; }
+.o { position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 30px 28px 24px; display: flex; flex-direction: column; gap: 14px; transition: transform .3s, box-shadow .3s; box-shadow: 0 20px 40px -34px rgba(17,16,20,.5); }
+.o:hover { transform: translateY(-5px); box-shadow: 0 30px 56px -30px rgba(109,59,252,.55); }
+.o::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--violet), var(--lime)); transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+.o:hover::before, .o.in::before { transform: scaleX(1); }
+.o.in::before { transition-delay: calc(var(--d, 0s) + .4s); }
+.o .n { align-self: flex-start; display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--violet); color: #fff; font-weight: 700; font-size: 13px; }
+.o:nth-child(2) .n { background: var(--ink); color: var(--lime); }
+.o:nth-child(3) .n { background: var(--lime); color: var(--ink); }
+.o p { font-size: 16px; color: var(--muted); line-height: 1.55; }
+.proof { margin-top: auto; padding: 12px 16px 2px; border-radius: 16px; background: var(--lav); }
+.done { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--violet); margin-bottom: 4px; }
+.done svg { width: 16px; height: 16px; flex: none; }
+.pr { display: grid; grid-template-columns: 86px minmax(0,1fr); align-items: center; gap: 12px; padding: 12px 0; border-top: 1px dashed #D4CBF2; }
+.done + .pr { border-top: 0; }
+.pr b { font-size: 30px; font-weight: 700; letter-spacing: -.03em; line-height: 1; color: var(--violet); white-space: nowrap; }
+.o .pr span { font-size: 12.5px; color: var(--muted); line-height: 1.35; font-weight: 500; }
+.pr strong { display: block; font-size: 14px; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
+
+/* record */
+.record { margin-top: 48px; padding-bottom: 112px; position: relative; z-index: 2; }
+.record-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; margin-bottom: 26px; }
+.record-h span { font-size: 14px; color: var(--muted); }
+.tl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 20px; }
+.tl li { position: relative; padding-top: 34px; }
+.tl li::before { content: ''; position: absolute; top: 8px; left: 8px; right: -20px; height: 2px; background: linear-gradient(90deg, var(--c), var(--line)); transform-origin: left; }
+.tl li:last-child::before { right: 0; }
+.tl li::after { content: ''; position: absolute; top: 0; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 18%, transparent); }
+.tl .card { height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 22px; box-shadow: inset 0 3px 0 var(--c); transition: transform .3s, box-shadow .3s; }
+.tl .card:hover { transform: translateY(-4px); box-shadow: inset 0 3px 0 var(--c), 0 22px 40px -26px rgba(17,16,20,.4); }
+.tl .yr { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--c); }
+.tl b { display: block; font-size: 20px; font-weight: 700; letter-spacing: -.02em; margin-top: 8px; }
+.tl em { display: block; font-style: normal; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.tl p { font-size: 14.5px; line-height: 1.5; margin-top: 12px; }
+.js .record.reveal .tl li::before { transform: scaleX(0); transition: transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--k) * .22s + .2s); }
+.js .record.reveal .tl li::after { transform: scale(0); transition: transform .5s cubic-bezier(.34,1.56,.64,1) calc(var(--k) * .22s + .1s); }
+.js .record.reveal .tl .card { opacity: 0; transform: translateY(18px); transition: opacity .7s, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--k) * .22s + .25s); }
+.js .record.in .tl li::before, .js .record.in .tl li::after { transform: none; }
+.js .record.in .tl .card { opacity: 1; transform: none; }
+
+/* why */
+.why { background: var(--lav); position: relative; overflow: hidden; }
+.why-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 64px; align-items: center; }
+.why-copy { display: grid; gap: 22px; }
+.pull { padding: 22px 26px; border-left: 4px solid var(--violet); background: #fff; border-radius: 0 18px 18px 0; font-family: var(--serif); font-size: 26px; line-height: 1.25; font-style: italic; box-shadow: 0 20px 40px -30px rgba(109,59,252,.6); }
+.pull cite { display: block; margin-top: 10px; font-family: var(--sans); font-style: normal; font-size: 13px; font-weight: 700; letter-spacing: .4px; color: var(--violet); }
+.whys { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.whys li { position: relative; padding-left: 30px; font-size: 16px; color: var(--muted); line-height: 1.55; }
+.whys li::before { content: '✦'; position: absolute; left: 0; top: 0; color: var(--violet); }
+.whys b { color: var(--ink); font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+.stat { background: var(--ink); color: #fff; border-radius: 22px; padding: 26px 24px; display: grid; gap: 6px; transition: transform .3s; }
+.stat:hover { transform: translateY(-4px) rotate(-.6deg); }
+.stat:nth-child(2) { background: var(--violet); } .stat:nth-child(3) { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); } .stat:nth-child(4) { background: var(--lime); color: var(--ink); }
+.stat b { font-size: clamp(38px, 4.4vw, 54px); font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+.stat:first-child b { color: var(--lime); }
+.stat span { font-size: 14px; opacity: .85; }
+.src { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.chips span { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+
+/* marquee */
+.marquee { background: var(--violet); color: #fff; overflow: hidden; padding-block: 18px; }
+.track { display: flex; width: max-content; animation: marq 46s linear infinite; }
+.track span { font-size: 19px; font-weight: 600; white-space: nowrap; padding-right: 44px; display: inline-block; letter-spacing: -.01em; }
+.track span::after { content: '✦'; font-size: 13px; color: var(--lime); margin-left: 44px; vertical-align: 3px; }
+.track b { color: var(--lime); font-weight: 700; }
+.marquee:hover .track { animation-play-state: paused; }
+@keyframes marq { to { transform: translateX(-50%); } }
+
+/* plays */
+.dark { background: var(--ink); color: #F3F1F8; position: relative; overflow: hidden; }
+#plays { background: radial-gradient(900px 520px at 100% 0%, rgba(109,59,252,.35), transparent 62%), radial-gradient(800px 600px at 0% 55%, rgba(205,245,107,.08), transparent 62%), var(--ink); }
+.play { padding-top: 80px; margin-top: 80px; border-top: 1px solid var(--dark-line); }
+.play:first-of-type { margin-top: 0; }
+.playhead { display: flex; align-items: baseline; gap: 20px; }
+.playhead .k { font-family: var(--serif); font-style: italic; font-size: 64px; line-height: 1; color: var(--lime); }
+.js .playhead.reveal .k { display: inline-block; opacity: 0; transform: translateY(30px) scale(.6) rotate(-10deg); transition: opacity .8s, transform .9s cubic-bezier(.34,1.56,.64,1) .15s; }
+.js .playhead.in .k { opacity: 1; transform: none; }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px; margin-top: 30px; }
+.cols div { position: relative; padding-top: 16px; }
+.cols div::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, var(--lime), var(--dark-line) 65%); transform-origin: left; }
+.js .cols.reveal div::before { transform: scaleX(0); transition: transform 1.1s cubic-bezier(.2,.8,.2,1); }
+.js .cols.in div::before { transform: scaleX(1); }
+.js .cols.in div:nth-child(2)::before { transition-delay: .15s; } .js .cols.in div:nth-child(3)::before { transition-delay: .3s; }
+.cols b { display: block; font-size: 12.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--lime); margin-bottom: 8px; font-weight: 700; }
+.cols p { font-size: 16px; color: #C4BFD3; line-height: 1.55; }
+.cols p q { color: #fff; }
+.measure { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 24px; font-size: 14px; color: #9E99AE; }
+.measure span { border: 1px solid rgba(205,245,107,.4); background: rgba(205,245,107,.07); border-radius: 999px; padding: 5px 12px; color: #E9F9C4; }
+.js .measure.reveal span { opacity: 0; transform: translateY(8px) scale(.85); transition: opacity .5s, transform .5s cubic-bezier(.34,1.56,.64,1); }
+.js .measure.in span { opacity: 1; transform: none; }
+.js .measure.in span:nth-of-type(2) { transition-delay: .1s; } .js .measure.in span:nth-of-type(3) { transition-delay: .2s; }
+.stage { margin-top: 40px; }
+.panel { background: var(--ink-2); border: 1px solid var(--dark-line); border-radius: 24px; padding: 30px; box-shadow: 0 40px 90px -40px rgba(0,0,0,.9); }
+
+/* play 1: switch calculator */
+.calc { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 36px; align-items: center; }
+.ctl { display: grid; gap: 22px; }
+.ctl label { display: grid; gap: 8px; font-size: 14px; color: #C4BFD3; }
+.ctl label span { display: flex; justify-content: space-between; }
+.ctl output { color: #fff; font-weight: 700; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--lime) var(--f, 50%), #3A3644 var(--f, 50%)); outline-offset: 6px; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 5px solid var(--violet); cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.4); }
+input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 5px solid var(--violet); cursor: pointer; }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.vs > div { border-radius: 20px; padding: 22px; display: grid; gap: 6px; }
+.vs .them { background: #26232E; }
+.vs .us { background: var(--violet); position: relative; overflow: hidden; }
+.vs .us::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.18) 50%, transparent 62%); background-size: 260% 100%; animation: sweep 5s ease-in-out infinite; }
+@keyframes sweep { 0% { background-position: 160% 0; } 45%, 100% { background-position: -60% 0; } }
+.vs .t { font-size: 12px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; opacity: .8; }
+.vs b { font-size: clamp(26px, 3vw, 36px); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; }
+.vs small { font-size: 13px; opacity: .8; }
+.gain { grid-column: 1 / -1; background: var(--lime) !important; color: var(--ink); display: flex !important; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.gain b { font-size: clamp(30px, 3.6vw, 44px); }
+.note-s { margin-top: 16px; font-size: 13px; color: #8E89A0; }
+
+/* play 2: host ladder */
+.ladder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 12px; position: relative; }
+.ladder::before { content: ''; position: absolute; left: 4%; right: 4%; top: 25px; height: 3px; background: linear-gradient(90deg, var(--violet), var(--lime)); transform-origin: left; border-radius: 3px; }
+.js .stage.reveal .ladder::before { transform: scaleX(0); transition: transform 1.6s cubic-bezier(.65,0,.35,1) .3s; }
+.js .stage.in .ladder::before { transform: none; }
+.ladder li { position: relative; text-align: center; display: grid; gap: 10px; justify-items: center; }
+.ladder .dotk { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--ink-2); border: 2px solid var(--violet); font-weight: 700; color: #fff; position: relative; z-index: 1; transition: transform .3s; }
+.ladder li:hover .dotk { transform: scale(1.12); }
+.ladder li:nth-child(n+4) .dotk { border-color: var(--lime); }
+.ladder li:last-child .dotk { background: var(--lime); color: var(--ink); }
+.js .stage.reveal .ladder li { opacity: 0; transform: translateY(14px); transition: opacity .6s, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--k) * .22s + .4s); }
+.js .stage.in .ladder li { opacity: 1; transform: none; }
+.ladder b { font-size: 15px; color: #fff; }
+.ladder span { font-size: 13px; color: #A6A1B6; line-height: 1.4; }
+
+/* play 3: loop */
+.loop { display: grid; grid-template-columns: minmax(0, 340px) minmax(0,1fr); gap: 40px; align-items: center; }
+.loop svg { width: 100%; height: auto; }
+.loop .spin { transform-origin: 170px 170px; animation: spin 18s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.feeds { display: grid; gap: 12px; }
+.feed { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 14px; align-items: start; padding: 16px 18px; border-radius: 18px; background: #26232E; transition: background .25s, transform .25s; }
+.feed:hover { background: #2E2A38; transform: translateX(4px); }
+.feed i { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-style: normal; font-size: 20px; background: var(--violet); }
+.feed:nth-child(2) i { background: var(--lime); }
+.feed:nth-child(3) i { background: var(--coral); }
+.feed:nth-child(4) i { background: #fff; color: var(--violet); }
+.feed b { color: #fff; font-size: 16px; }
+.feed p { font-size: 14.5px; color: #B6B1C6; margin-top: 2px; line-height: 1.5; }
+
+/* prototype */
+#prototype { background: linear-gradient(180deg, #fff 0%, var(--lav) 100%); position: relative; overflow: hidden; }
+.demo { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 28px; display: grid; gap: 20px; box-shadow: 0 30px 70px -44px rgba(109,59,252,.55); }
+.demo-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.demo-h b { font-size: 22px; letter-spacing: -.02em; }
+.demo-h small { font-size: 14px; color: var(--muted); }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tabs button { all: unset; cursor: pointer; padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--line); transition: background .2s, color .2s, box-shadow .2s; }
+.tabs button:hover { box-shadow: inset 0 0 0 1.5px var(--violet); }
+.tabs button[aria-pressed=true] { background: var(--ink); color: #fff; box-shadow: none; }
+.tabs button:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+.gridwrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.heat { display: grid; grid-template-columns: 120px repeat(6, minmax(0,1fr)); gap: 6px; font-size: 12.5px; }
+.heat .ch { font-weight: 700; color: var(--muted); text-align: center; align-self: end; line-height: 1.2; padding-bottom: 4px; }
+.ch .sh { display: none; }
+.heat .rh { font-weight: 600; display: flex; align-items: center; line-height: 1.2; }
+.cell { all: unset; box-sizing: border-box; cursor: pointer; height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 14px; background: var(--bg); color: var(--fg); transition: transform .2s, box-shadow .2s; position: relative; }
+.cell:hover { transform: scale(1.07); z-index: 1; }
+.cell:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+.cell[aria-pressed=true] { box-shadow: 0 0 0 3px var(--ink); transform: scale(1.07); z-index: 1; }
+.cell.picked::after { content: '✓'; position: absolute; top: 3px; right: 6px; font-size: 11px; }
+.demo.intro .cell { animation: cellin .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 22ms); }
+@keyframes cellin { from { opacity: 0; transform: scale(.6); } }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); align-items: center; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
+.detail { border-radius: 20px; background: var(--lav); padding: 22px; display: grid; gap: 12px; min-height: 100%; }
+.detail .tag { justify-self: start; font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--ink); color: var(--lime); }
+.detail h3 { font-size: 22px; }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.nums div { background: #fff; border-radius: 14px; padding: 10px 12px; }
+.nums b { display: block; font-size: 22px; letter-spacing: -.02em; }
+.nums span { font-size: 12px; color: var(--muted); }
+.detail ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14.5px; }
+.detail .add { all: unset; cursor: pointer; justify-self: start; background: var(--violet); color: #fff; font-weight: 600; font-size: 14px; padding: 11px 18px; border-radius: 999px; transition: background .2s, transform .2s; }
+.detail .add:hover { background: var(--violet-2); transform: translateY(-2px); }
+.detail .add:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.detail .add.on { background: var(--lime); color: var(--ink); }
+.week { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 16px; font-size: 14.5px; color: var(--muted); }
+.week b { color: var(--ink); }
+.week .reset { all: unset; cursor: pointer; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--line); }
+.week .reset:hover { background: var(--violet-lt); }
+.week .reset:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+.note { margin-top: 18px; font-size: 15px; color: var(--muted); max-width: 82ch; }
+.note b { color: var(--ink); font-weight: 600; }
+
+/* plan */
+.plan { background: var(--lav); }
+.days { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+.day { position: relative; background: #fff; padding: 28px 26px; border-radius: 0 0 22px 22px; display: grid; gap: 10px; align-content: start; box-shadow: 0 20px 40px -34px rgba(17,16,20,.5); }
+.day::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--acc); transform-origin: left; }
+.day::after { content: ''; position: absolute; left: 0; top: -6px; width: 14px; height: 14px; border-radius: 50%; background: var(--acc); }
+.day:nth-child(1) { --acc: var(--violet); } .day:nth-child(2) { --acc: var(--ink); } .day:nth-child(3) { --acc: var(--lime-2); }
+.js .day.reveal::before { transform: scaleX(0); transition: transform 1.2s cubic-bezier(.2,.8,.2,1) calc(var(--d, 0s) + .2s); }
+.js .day.reveal::after { transform: scale(0); transition: transform .5s cubic-bezier(.34,1.56,.64,1) calc(var(--d, 0s) + .1s); }
+.js .day.in::before { transform: scaleX(1); } .js .day.in::after { transform: scale(1); }
+.day .k { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; color: var(--violet); }
+.day p { font-size: 16px; color: var(--muted); }
+.day ul { margin: 4px 0 0; padding-left: 18px; font-size: 15px; color: var(--muted); display: grid; gap: 4px; }
+.day .tgt { margin-top: 6px; font-size: 13.5px; font-weight: 600; color: var(--ink); background: var(--lav); border-radius: 12px; padding: 10px 12px; }
+
+/* close */
+.violet { background: var(--violet); color: #fff; position: relative; overflow: hidden; }
+.close-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; position: relative; z-index: 1; }
+.close .lede { margin-top: 20px; }
+.contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+.chip { font-size: 15px; padding: 10px 16px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; text-decoration: none; color: #fff; transition: background .2s; }
+a.chip:hover { background: rgba(255,255,255,.14); }
+.close .btn { background: var(--lime); color: var(--ink); }
+.close .btn:hover { background: #DDFA8E; box-shadow: 0 14px 26px -12px rgba(0,0,0,.5); }
+.ticket { justify-self: end; width: 100%; max-width: 360px; background: #fff; color: var(--ink); border-radius: 22px; padding: 24px; position: relative; transform: rotate(3deg); box-shadow: 0 40px 70px -30px rgba(0,0,0,.55); animation: bob 7s ease-in-out infinite; --r: 3deg; }
+.ticket::before, .ticket::after { content: ''; position: absolute; top: 62%; width: 26px; height: 26px; border-radius: 50%; background: var(--violet); }
+.ticket::before { left: -13px; } .ticket::after { right: -13px; }
+.ticket .k { font-size: 11.5px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; color: var(--violet); }
+.ticket b { display: block; font-size: 24px; letter-spacing: -.02em; margin-top: 6px; line-height: 1.15; }
+.ticket p { font-size: 14px; color: var(--muted); margin-top: 6px; }
+.ticket hr { border: 0; border-top: 2px dashed var(--line); margin: 18px 0; }
+.ticket .row { display: flex; justify-content: space-between; font-size: 13.5px; }
+.ticket .row span { color: var(--muted); }
+.spark { position: absolute; color: var(--lime); font-size: 22px; pointer-events: none; animation: twinkle 2.6s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { transform: scale(.4) rotate(0); opacity: .3; } 50% { transform: scale(1.1) rotate(45deg); opacity: 1; } }
+footer { background: var(--ink); color: #8E89A0; font-size: 13.5px; padding-block: 28px; line-height: 1.6; }
+
+/* motion helpers */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 30; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); background: linear-gradient(90deg, var(--violet), #A98BFF, var(--lime)); pointer-events: none; }
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+.js .reveal.in { opacity: 1; transform: none; }
+.js .stage.reveal { transform: translateY(46px) scale(.97); }
+.js .stage.reveal.in { transform: none; }
+.confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.cf { position: absolute; top: -30px; left: var(--x); font-size: var(--s); color: var(--c); animation: fall var(--t) linear var(--dl) infinite; opacity: .8; }
+@keyframes fall { to { transform: translate3d(var(--dx), var(--fh), 0) rotate(540deg); } }
+
+@media (max-width: 1000px) {
+  .hero-grid, .why-grid, .calc, .loop, .gridwrap, .close-grid { grid-template-columns: 1fr; }
+  .board { height: 460px; max-width: 560px; }
+  .offer, .cols, .days { grid-template-columns: 1fr; }
+  .tl { grid-template-columns: 1fr; gap: 16px; }
+  .tl li { padding: 0 0 0 36px; }
+  .tl li::before { top: 18px; bottom: -16px; left: 8px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, var(--c), var(--line)); transform-origin: top; }
+  .tl li:last-child::before { display: none; }
+  .tl li::after { top: 18px; }
+  .js .record.reveal .tl li::before { transform: scaleY(0); }
+  .ladder { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap: 28px; }
+  .ladder::before { display: none; }
+  .loop svg { max-width: 300px; margin: 0 auto; }
+  .ticket { justify-self: center; }
+  .me small { display: none; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .wrap { padding-inline: 20px; }
+  section { padding-block: 80px; }
+  .hero { padding-top: 60px; }
+  .links { display: none; }
+  nav .btn { margin-left: auto; }
+  .board { height: 420px; }
+  .fc { font-size: 12.5px; padding: 11px 13px; } .fc b { font-size: 13.5px; }
+  .fc.map { width: 76%; } .fc.live { width: 60%; top: 150px; } .fc.quiet { width: 62%; bottom: 80px; } .fc.brand { width: 58%; }
+  .sunball { width: 80px; height: 80px; right: 4%; }
+  .record { padding-bottom: 80px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .playhead .k { font-size: 46px; }
+  .panel { padding: 20px; }
+  .vs { grid-template-columns: 1fr; }
+  .ladder { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .heat { grid-template-columns: 82px repeat(6, minmax(0,1fr)); gap: 4px; font-size: 10.5px; }
+  .cell { height: 40px; font-size: 12px; border-radius: 9px; }
+  .ch .lg { display: none; } .ch .sh { display: inline; }
+  .heat .ch { font-size: 9.5px; }
+  .demo { padding: 18px; }
+  .track span { font-size: 17px; padding-right: 30px; } .track span::after { margin-left: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal, .js .stage.reveal, .js .playhead.reveal .k, .js .measure.reveal span, .js .record.reveal .tl .card, .js .stage.reveal .ladder li { opacity: 1 !important; transform: none !important; }
+  .js .cols.reveal div::before, .js .day.reveal::before, .js .day.reveal::after, .js .record.reveal .tl li::before, .js .record.reveal .tl li::after, .js .stage.reveal .ladder::before { transform: none !important; }
+  .fc { transform: rotate(var(--r)); } .track { animation: none; } .marquee { overflow-x: auto; } .confetti, .cloud { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+<nav><div class="wrap">
+  <a class="me" href="#top">Alisha Chaudhari<small>for <i>Offlyn</i></small></a>
+  <div class="links">
+    <a href="#offer">What I offer</a>
+    <a href="#why">Why Offlyn</a>
+    <a href="#plays">3 host plays</a>
+    <a href="#prototype">Prototype</a>
+    <a href="#plan">90 days</a>
+  </div>
+  <a class="btn" href="mailto:alishachaudhari11@gmail.com">Email me</a>
+</div></nav>
+
+<main id="top">
+<section class="hero" id="offer">
+  <span class="sunball" aria-hidden="true"></span>
+  <svg class="cloud c1" viewBox="0 -40 220 115" aria-hidden="true"><path d="M30 70h140a28 28 0 0 0 0-56 40 40 0 0 0-74-8A30 30 0 0 0 30 70z" fill="#fff"/></svg>
+  <svg class="cloud c2" viewBox="0 -40 220 115" aria-hidden="true"><path d="M30 70h140a28 28 0 0 0 0-56 40 40 0 0 0-74-8A30 30 0 0 0 30 70z" fill="#fff"/></svg>
+  <svg class="cloud c3" viewBox="0 -40 220 115" aria-hidden="true"><path d="M30 70h140a28 28 0 0 0 0-56 40 40 0 0 0-74-8A30 30 0 0 0 30 70z" fill="#fff"/></svg>
+  <svg class="hills" viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden="true"><path class="h1" d="M-60 230 C 200 120, 420 190, 640 200 C 880 210, 1060 110, 1500 170 V340 H-60Z" fill="#9FD27A" opacity=".55"/><path class="h2" d="M-60 280 C 260 200, 520 260, 760 250 C 1020 240, 1200 190, 1500 230 V340 H-60Z" fill="#7EBE57" opacity=".45"/><path d="M-60 330 C 300 290, 700 320, 1500 300 V340 H-60Z" fill="#fff"/></svg>
+  <div class="wrap">
+  <div class="hero-grid"><div>
+    <p class="eyebrow rise">Growth Manager, Hosts · application for Offlyn</p>
+    <h1>More hosts live in every city. <em>More events from each one.</em></h1>
+    <p class="lede rise" style="--d:.16s">I’m Alisha. I have 4+ years in growth and operations: bringing quiet users back, scoring and prioritising leads across four markets, and turning what works into one repeatable standard. Here’s how I’d grow Offlyn’s host side, three plays I’d run first, and a working tool to find host gaps.</p>
+    <div class="cta-row rise" style="--d:.24s"><a class="btn" href="#plays">See the 3 host plays <span aria-hidden="true">→</span></a><a class="btn ghost" href="#plan">My first 90 days</a></div>
+  </div>
+  <div class="board" aria-hidden="true">
+    <span class="badge"><i></i>Made for Offlyn</span>
+    <div class="fc map">
+      <div class="mh"><b>Host supply · Bengaluru</b><span>sample view</span></div>
+      <svg viewBox="0 0 360 200"><rect width="360" height="200" fill="#F5F2FF"/>
+        <path d="M0 140 C 80 120, 120 160, 200 130 S 320 100, 360 120" stroke="#DCD3FB" stroke-width="10" fill="none"/>
+        <path d="M60 0 C 80 60, 40 120, 90 200" stroke="#E7E1FB" stroke-width="7" fill="none"/>
+        <path d="M250 0 C 230 70, 290 120, 260 200" stroke="#E7E1FB" stroke-width="7" fill="none"/>
+        <g font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#5E5A6B"><text x="96" y="58">Indiranagar</text><text x="150" y="150">Koramangala</text><text x="270" y="40">Whitefield</text><text x="22" y="178">JP Nagar</text><text x="248" y="168">HSR</text></g>
+        <g><circle cx="118" cy="72" r="7" fill="#6D3BFC"/><circle class="pin" cx="118" cy="72" r="7" fill="#6D3BFC"/><circle cx="176" cy="132" r="7" fill="#6D3BFC"/><circle cx="196" cy="122" r="5" fill="#6D3BFC"/><circle cx="288" cy="56" r="6" fill="#FF7A59"/><circle class="pin" cx="288" cy="56" r="6" fill="#FF7A59"/><circle cx="46" cy="160" r="6" fill="#FF7A59"/><circle cx="262" cy="150" r="7" fill="#6D3BFC"/><circle cx="140" cy="84" r="5" fill="#6D3BFC"/><circle cx="310" cy="80" r="5" fill="#FF7A59"/></g>
+      </svg>
+    </div>
+    <div class="fc live"><span class="k">New host live</span><b><span class="dot"></span>Sunday run club</b>First chat → first event in 9 days</div>
+    <div class="fc quiet"><span class="k">Re-engaged</span><b>Quiet 45 days → 2 events listed</b><div class="bar"><i></i></div></div>
+    <div class="fc brand"><span class="k">3rd event done</span><b>Brand deal unlocked</b>Supper club · Indiranagar</div>
+  </div>
+  </div>
+
+  <div class="offer">
+    <article class="o reveal">
+      <span class="n">01</span>
+      <h3>Find and sign hosts</h3>
+      <p>Map supply by category, neighbourhood and competitor platform, score the prospects, and take each one from first DM to first event.</p>
+      <div class="proof"><p class="done"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Already delivered by me</p><div class="pr"><b data-to="4">4</b><span><strong>Markets on one lead-scoring engine</strong>S&amp;P Global · 2024–25</span></div><div class="pr"><b data-to="40" data-pre="+" data-suf="%">+40%</b><span><strong>Attribution accuracy</strong>S&amp;P Global · 2024–25</span></div></div>
+    </article>
+    <article class="o reveal">
+      <span class="n">02</span>
+      <h3>Keep hosts active</h3>
+      <p>Spot hosts going quiet, bring them back, and move one-off hosts to recurring events, so each host runs more nights on Offlyn.</p>
+      <div class="proof"><p class="done"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Already delivered by me</p><div class="pr"><b data-to="60" data-suf="+">60+</b><span><strong>Tailored re-engagement messages</strong>DivineAPI · 2026</span></div><div class="pr"><b data-to="18" data-pre="+" data-suf="%">+18%</b><span><strong>Engagement after user discovery</strong>WNS · 2022–24</span></div></div>
+    </article>
+    <article class="o reveal">
+      <span class="n">03</span>
+      <h3>Turn what works into a city playbook</h3>
+      <p>Test fast, keep what works, and write it down as targets, processes and tracking that the next city can copy.</p>
+      <div class="proof"><p class="done"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Already delivered by me</p><div class="pr"><b data-to="12" data-pre="+" data-suf="%">+12%</b><span><strong>Conversion from growth experiments</strong>WNS · 2022–24</span></div><div class="pr"><b data-to="15" data-suf="+">15+</b><span><strong>Events run end to end with partners</strong>Fergusson College · 2017–20</span></div></div>
+    </article>
+  </div>
+
+  <div class="record reveal">
+    <div class="record-h"><p class="eyebrow">Where I’ve done this before</p><span>4+ years · most recent first</span></div>
+    <ol class="tl">
+      <li style="--c:var(--violet);--k:0"><div class="card"><span class="yr">May – Jun 2026</span><b>DivineAPI</b><em>Consultant (Product Manager)</em><p>Launched a product from zero to one, re-engaged inactive users with 60+ tailored messages, and built the company’s first funnel dashboard.</p></div></li>
+      <li style="--c:#111014;--k:1"><div class="card"><span class="yr">Sep 2024 – Dec 2025</span><b>S&amp;P Global</b><em>Specialist, Product Operations</em><p>+25% engagement, −18% drop-off, North Star targets and OKRs, and one lead-scoring standard across 4 regional markets.</p></div></li>
+      <li style="--c:#7EBE57;--k:2"><div class="card"><span class="yr">May 2022 – Jun 2024</span><b>WNS Global Services</b><em>Senior Product Operations Associate</em><p>Ran the experiment roadmap: +12% conversion and +15% ROI by doubling down on what the numbers proved.</p></div></li>
+      <li style="--c:var(--coral);--k:3"><div class="card"><span class="yr">Dec 2021 – Apr 2022</span><b>Tech Mahindra</b><em>Associate Product Analyst, Customer Experience</em><p>−25% repeat customer inquiries and +15% satisfaction after fixing what customers kept running into.</p></div></li>
+    </ol>
+  </div>
+  </div>
+</section>
+
+<section class="why" id="why"><div class="wrap why-grid">
+  <div class="why-copy reveal">
+    <p class="eyebrow">Why Offlyn</p>
+    <h2>Hosts are the product. <em>I want to grow them.</em></h2>
+    <blockquote class="pull">“Hosting is the fun part. Everything else is on us.”<cite>offlyn.life, For Hosts</cite></blockquote>
+    <ul class="whys">
+      <li><b>0% commission is a real reason to switch.</b> The offer is already strong. The job is making the switch effortless, one host at a time.</li>
+      <li><b>Every recurring host compounds.</b> A host who runs one event a month is twelve events a year, plus their regulars, their reviews and the brands that follow.</li>
+      <li><b>I’ve been on the organiser’s side.</b> I’ve coordinated 15+ events with outside partners, so I know what hosts deal with: venues, turnout, partners and the last-minute scramble.</li>
+    </ul>
+    <div class="chips" aria-label="What hosts run on Offlyn"><span>Supper clubs</span><span>Run clubs</span><span>Workshops</span><span>Game nights</span><span>Pottery</span><span>Open mics</span><span>Sound baths</span><span>+ more</span></div>
+  </div>
+  <div class="stats reveal">
+    <div class="stat"><b data-to="1000" data-suf="+">1,000+</b><span>hosts</span></div>
+    <div class="stat"><b data-to="5000" data-suf="+">5,000+</b><span>events enabled</span></div>
+    <div class="stat"><b data-to="800" data-suf="+">800+</b><span>events a month</span></div>
+    <div class="stat"><b data-to="0" data-suf="%">0%</b><span>commission from hosts</span></div>
+    <p class="src">Offlyn’s own numbers, from offlyn.life, December 2026. Live in Bengaluru, Mumbai and Delhi NCR.</p>
+  </div>
+</div></section>
+
+<div class="marquee" role="region" aria-label="Results from my work"><div class="track"><div style="display:flex"><span><b>60+</b> re-engagement messages</span><span><b>4</b> markets, one standard</span><span><b>+12%</b> conversion from tests</span><span><b>+25%</b> engagement</span><span><b>−18%</b> drop-off</span><span><b>15+</b> events run with partners</span><span><b>+30%</b> participation</span><span><b>+15%</b> satisfaction</span><span><b>0→1</b> launch</span></div><div style="display:flex" aria-hidden="true"><span><b>60+</b> re-engagement messages</span><span><b>4</b> markets, one standard</span><span><b>+12%</b> conversion from tests</span><span><b>+25%</b> engagement</span><span><b>−18%</b> drop-off</span><span><b>15+</b> events run with partners</span><span><b>+30%</b> participation</span><span><b>+15%</b> satisfaction</span><span><b>0→1</b> launch</span></div></div></div>
+
+<section class="dark" id="plays"><div class="wrap">
+  <div class="head reveal">
+    <p class="eyebrow">Three host plays</p>
+    <h2>What I’d run first, <em>and how I’d measure it.</em></h2>
+    <p class="lede">I read Offlyn’s host page as a host deciding whether to switch. These three plays build on what Offlyn already offers: 0% commission, payouts in 48 working hours, Backstage analytics, and brand deals once a host has run three events.</p>
+  </div>
+
+  <article class="play">
+    <div class="playhead reveal"><span class="k">1</span><h3>Make 0% commission the easiest switch in town</h3></div>
+    <div class="cols reveal">
+      <div><b>What I saw</b><p>The offer is clear: <q>Keep 100% of your ticket price</q>. But a host on another platform still has to rebuild listings, links and regulars, and that effort, not the fee, is what keeps them where they are.</p></div>
+      <div><b>The play</b><p>A switch kit for hosts on other platforms: show them their own numbers, set up their next events and profile link with them on a call, and walk them to their third event, when brand deals open up.</p></div>
+      <div><b>Why it matters</b><p>Hosts who already run paid events are the fastest supply to add. Showing what they’d keep, in rupees, makes the decision feel obvious.</p></div>
+    </div>
+    <p class="measure reveal">Measure: <span>hosts switched per week</span><span>days from first chat to first live event</span><span>switched hosts reaching event 3</span></p>
+    <div class="stage reveal"><div class="panel">
+      <div class="calc">
+        <div class="ctl">
+          <label><span>Tickets per event <output id="o-t">30</output></span><input id="r-t" type="range" min="10" max="120" step="5" value="30"></label>
+          <label><span>Ticket price <output id="o-p">₹1,200</output></span><input id="r-p" type="range" min="200" max="3000" step="100" value="1200"></label>
+          <label><span>Events a month <output id="o-e">2</output></span><input id="r-e" type="range" min="1" max="8" step="1" value="2"></label>
+          <label><span>Commission elsewhere <output id="o-c">10%</output></span><input id="r-c" type="range" min="2" max="20" step="1" value="10"></label>
+        </div>
+        <div class="vs" aria-live="polite">
+          <div class="them"><span class="t">Elsewhere, per event</span><b id="v-them">₹32,400</b><small>after commission</small></div>
+          <div class="us"><span class="t">On Offlyn, per event</span><b id="v-us">₹36,000</b><small>0% commission</small></div>
+          <div class="gain"><span class="t">The host keeps</span><b id="v-gain">₹86,400 more a year</b></div>
+        </div>
+      </div>
+      <p class="note-s">Drag the sliders. The other platform’s commission is an assumption to set per host. Payment fees aren’t included.</p>
+    </div></div>
+  </article>
+
+  <article class="play">
+    <div class="playhead reveal"><span class="k">2</span><h3>Turn one-off hosts into regulars</h3></div>
+    <div class="cols reveal">
+      <div><b>What I saw</b><p>Offlyn rewards consistency. Backstage shows repeat guests and when tickets sell, and brands start paying after three events. Everything good happens after event three.</p></div>
+      <div><b>The play</b><p>A host ladder with a check-in at every step: review Backstage together after event one, get event two listed within 14 days, and reach out personally to anyone who goes quiet for 30 days.</p></div>
+      <div><b>Why it matters</b><p>Bringing back a host who’s gone quiet costs far less than finding a new one. This is the same re-engagement work I did at DivineAPI, applied to hosts.</p></div>
+    </div>
+    <p class="measure reveal">Measure: <span>hosts with event 2 within 30 days</span><span>share of recurring hosts</span><span>quiet hosts brought back</span></p>
+    <div class="stage reveal"><div class="panel">
+      <ol class="ladder">
+        <li style="--k:0"><span class="dotk">1</span><b>First chat</b><span>DM, call or intro at an event</span></li>
+        <li style="--k:1"><span class="dotk">2</span><b>First event</b><span>Listed with them, on call</span></li>
+        <li style="--k:2"><span class="dotk">3</span><b>Backstage review</b><span>What sold, who came back</span></li>
+        <li style="--k:3"><span class="dotk">4</span><b>Event two</b><span>Listed within 14 days</span></li>
+        <li style="--k:4"><span class="dotk">5</span><b>Event three</b><span>Brand deals open up</span></li>
+        <li style="--k:5"><span class="dotk">★</span><b>Regular</b><span>Monthly check-in, then referrals</span></li>
+      </ol>
+    </div></div>
+  </article>
+
+  <article class="play">
+    <div class="playhead reveal"><span class="k">3</span><h3>Let the best hosts bring the next ones</h3></div>
+    <div class="cols reveal">
+      <div><b>What I saw</b><p>Offlyn already has 1,000+ hosts across three cities, running everything from supper clubs to sound baths. The best new hosts are often friends of the hosts it already has.</p></div>
+      <div><b>The play</b><p>Four supply sources working together: host referrals, venues with free slots, communities with an audience but no events yet, and monthly host meetups where hosts learn from each other.</p></div>
+      <div><b>Why it matters</b><p>Referrals and venue tie-ups bring hosts in at lower cost and with built-in trust. Meetups make Offlyn the place hosts belong, which keeps the top ones exclusive.</p></div>
+    </div>
+    <p class="measure reveal">Measure: <span>share of new hosts from referrals</span><span>venue partners live</span><span>hosts signed per meetup</span></p>
+    <div class="stage reveal"><div class="panel loop">
+      <svg viewBox="0 0 340 340" aria-hidden="true">
+        <circle cx="170" cy="170" r="130" fill="none" stroke="#2E2B36" stroke-width="2"/>
+        <g class="spin"><circle cx="170" cy="170" r="130" fill="none" stroke="url(#lg)" stroke-width="5" stroke-dasharray="120 700" stroke-linecap="round"/></g>
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6D3BFC"/><stop offset="1" stop-color="#CDF56B"/></linearGradient></defs>
+        <g font-family="Inter, sans-serif" font-weight="700" font-size="13" text-anchor="middle">
+          <circle cx="170" cy="40" r="34" fill="#6D3BFC"/><text x="170" y="44" fill="#fff">Top host</text>
+          <circle cx="300" cy="170" r="34" fill="#CDF56B"/><text x="300" y="166" fill="#111014">Invites</text><text x="300" y="182" fill="#111014">a host</text>
+          <circle cx="170" cy="300" r="34" fill="#FF7A59"/><text x="170" y="296" fill="#111014">First</text><text x="170" y="312" fill="#111014">event</text>
+          <circle cx="40" cy="170" r="34" fill="#fff"/><text x="40" y="166" fill="#111014">Becomes</text><text x="40" y="182" fill="#111014">regular</text>
+          <text x="170" y="166" fill="#fff" font-size="15">The host</text><text x="170" y="186" fill="#CDF56B" font-size="15">loop</text>
+        </g>
+      </svg>
+      <div class="feeds">
+        <div class="feed"><i aria-hidden="true">🤝</i><div><b>Host referrals</b><p>Top hosts invite hosts they rate, and get rewarded with visibility and Offlyn rewards when their invitee runs a first event.</p></div></div>
+        <div class="feed"><i aria-hidden="true">☕</i><div><b>Venue tie-ups</b><p>Cafés, breweries, studios and co-working spaces with quiet weeknights, matched with hosts who need a room.</p></div></div>
+        <div class="feed"><i aria-hidden="true">🏃</i><div><b>Communities and creators</b><p>Run clubs, book clubs and creators who already have an audience but don’t yet run ticketed events.</p></div></div>
+        <div class="feed"><i aria-hidden="true">✦</i><div><b>Host meetups</b><p>A monthly meetup or masterclass per city, so hosts learn from each other and bring friends who want to start hosting.</p></div></div>
+      </div>
+    </div></div>
+  </article>
+</div></section>
+
+<section id="prototype"><div class="wrap">
+  <div class="head reveal">
+    <p class="eyebrow">One working prototype</p>
+    <h2>Find the gaps. <em>Go get the hosts who fill them.</em></h2>
+    <p class="lede">A host supply gap finder: demand against live hosts, by neighbourhood and category. Pick a city, tap a cell to see the plan, and add the gaps you’d chase this week.</p>
+  </div>
+  <div class="demo reveal" id="demo">
+    <div class="demo-h"><b>Host supply gaps</b><div class="tabs" role="group" aria-label="City" id="tabs"></div></div>
+    <div class="gridwrap">
+      <div>
+        <div class="heat" id="heat"></div>
+        <div class="legend" style="margin-top:14px"><span><i style="background:#FF7A59"></i>Big gap: demand, few hosts</span><span><i style="background:#FFD9CC"></i>Some gap</span><span><i style="background:#EEE8FF"></i>Covered</span><span><i style="background:#6D3BFC"></i>Strong supply</span></div>
+      </div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </div>
+    <div class="week"><span id="week"></span><button class="reset" id="reset" type="button">Reset</button></div>
+    <p style="font-size:13px;color:var(--muted)">Sample numbers, made up to show how it works. With real data, demand would come from searches and waitlists, and supply from live hosts.</p>
+  </div>
+  <p class="note reveal"><b>Why I can build this:</b> at S&amp;P Global I built a lead-scoring engine across four regional markets and aligned each market’s team on one standard. A host gap map works the same way: score where the gap is biggest, then point outreach there first.</p>
+</div></section>
+
+<section class="plan" id="plan"><div class="wrap">
+  <div class="head reveal">
+    <p class="eyebrow">My first 90 days</p>
+    <h2>Map, sign, <em>then write the playbook.</em></h2>
+  </div>
+  <div class="days">
+    <div class="day reveal"><span class="k">DAYS 1–30</span><h3>Map and meet</h3><p>Learn the city before chasing targets.</p><ul><li>Map host supply by category, neighbourhood and competitor platform</li><li>Go to host events every week and meet the top hosts in person</li><li>Clean up the host CRM and set a weekly numbers baseline</li></ul><p class="tgt">Output: live prospect list and gap map</p></div>
+    <div class="day reveal"><span class="k">DAYS 31–60</span><h3>Sign and activate</h3><p>Run outreach and onboarding, two tests at a time.</p><ul><li>Switch campaign for hosts on other platforms, built on 0% commission</li><li>Host ladder: event two within 14 days, check-ins for quiet hosts</li><li>First venue tie-ups and community partners</li></ul><p class="tgt">Output: weekly host and event numbers shared with the team</p></div>
+    <div class="day reveal"><span class="k">DAYS 61–90</span><h3>Playbook and loop</h3><p>Keep what worked, drop what didn’t.</p><ul><li>Launch the host referral loop with top hosts</li><li>Run the first host meetup or masterclass</li><li>Write the city supply framework: targets, scripts, processes and tracking</li></ul><p class="tgt">Output: a playbook ready to launch the next city</p></div>
+  </div>
+</div></section>
+
+<section class="violet close" id="ask">
+  <span class="spark" style="left:6%;top:18%" aria-hidden="true">✦</span><span class="spark" style="left:52%;top:10%;animation-delay:-1s" aria-hidden="true">✦</span><span class="spark" style="left:40%;bottom:12%;animation-delay:-1.8s" aria-hidden="true">✦</span>
+  <div class="confetti" data-n="16" aria-hidden="true"></div>
+  <div class="wrap close-grid">
+  <div class="reveal">
+    <p class="eyebrow">Let’s talk</p>
+    <h2>Let’s fill more rooms, <em>city by city.</em></h2>
+    <p class="lede">I’d love 20 minutes to walk you through these plays and the gap finder, and to hear what you’d change.</p>
+    <div class="contact">
+      <a class="btn" href="mailto:alishachaudhari11@gmail.com">alishachaudhari11@gmail.com</a>
+      <span class="chip">+91 7719849809</span>
+      <a class="chip" href="https://www.linkedin.com/in/alisha-chaudhari-pm" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="chip" href="https://alisha11.netlify.app/" target="_blank" rel="noopener">Portfolio</a>
+    </div>
+  </div>
+  <div class="ticket reveal" aria-hidden="true">
+    <span class="k">Admit one · Host Growth</span>
+    <b>A 20-minute chat with Alisha</b>
+    <p>Plays, gap finder and a 90-day plan. No commission.</p>
+    <hr>
+    <div class="row"><span>Hosted by</span><b style="font-size:14px;margin:0">Alisha Chaudhari</b></div>
+    <div class="row" style="margin-top:6px"><span>Seats</span><b style="font-size:14px;margin:0">Reserved for the Offlyn team</b></div>
+  </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Alisha Chaudhari · Prepared for Offlyn, December 2026. Not affiliated with Offlyn. Offlyn’s numbers and features (1,000+ hosts, 5,000+ events, 800+ events a month, 0% commission, payouts within 48 working hours, brand deals after three events, Backstage, cities) are from offlyn.life, read in December 2026. Hero cards, calculator defaults and prototype numbers are made up for illustration.</div></footer>
+
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+  /* headline words */
+  if (!still) {
+    const h1 = document.querySelector('.hero h1'); let wi = 0;
+    h1.setAttribute('aria-label', h1.textContent);
+    const split = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(tk => {
+          if (!tk) return;
+          if (/^\s+$/.test(tk)) { f.append(tk); return; }
+          const s = document.createElement('span'); s.className = 'w'; s.setAttribute('aria-hidden', 'true'); s.style.setProperty('--i', wi++); s.textContent = tk; f.append(s);
+        });
+        n.replaceWith(f);
+      } else split(n);
+    });
+    split(h1); h1.classList.add('split');
+  }
+
+  /* hero parallax */
+  const hero = document.querySelector('.hero'), board = document.querySelector('.board');
+  if (!still && matchMedia('(pointer: fine)').matches) hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    board.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+    board.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+  });
+
+  /* confetti in the closing section */
+  if (!still) document.querySelectorAll('.confetti').forEach(box => {
+    const n = +box.dataset.n, h = box.parentElement.offsetHeight, cs = ['#CDF56B', '#FFFFFF', '#FFC94D', '#FF7A59'];
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement('span'); el.className = 'cf'; el.textContent = i % 3 ? '✦' : '●';
+      const t = 12 + Math.random() * 14;
+      el.style.cssText = `--x:${(Math.random() * 100).toFixed(1)}%;--s:${(8 + Math.random() * 12).toFixed(0)}px;--t:${t.toFixed(1)}s;--dl:${(-Math.random() * t).toFixed(1)}s;--dx:${(-80 + Math.random() * 160).toFixed(0)}px;--fh:${h + 60}px;--c:${cs[i % cs.length]}`;
+      box.append(el);
+    }
+  });
+
+  /* count-up */
+  function countUp(b) {
+    if (still || b.dataset.done) return; b.dataset.done = 1;
+    const to = +b.dataset.to, pre = b.dataset.pre || '', suf = b.dataset.suf || '', t0 = performance.now(), dur = 1500;
+    const fmt = v => to >= 1000 ? v.toLocaleString('en-IN') : v;
+    const tick = now => { const k = Math.min(1, (now - t0) / dur), v = Math.round(to * (1 - (1 - k) ** 3)); b.textContent = pre + fmt(v) + suf; if (k < 1) requestAnimationFrame(tick); };
+    b.textContent = pre + 0 + suf; requestAnimationFrame(tick);
+  }
+
+  /* play 1: switch calculator */
+  const R = id => document.getElementById(id);
+  const calc = () => {
+    const t = +R('r-t').value, p = +R('r-p').value, e = +R('r-e').value, c = +R('r-c').value;
+    [['r-t'], ['r-p'], ['r-e'], ['r-c']].forEach(([id]) => { const el = R(id); el.style.setProperty('--f', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); });
+    R('o-t').textContent = t; R('o-p').textContent = inr(p); R('o-e').textContent = e; R('o-c').textContent = c + '%';
+    const gross = t * p, them = gross * (1 - c / 100);
+    R('v-them').textContent = inr(them); R('v-us').textContent = inr(gross);
+    R('v-gain').textContent = inr((gross - them) * e * 12) + ' more a year';
+  };
+  ['r-t', 'r-p', 'r-e', 'r-c'].forEach(id => R(id).addEventListener('input', calc)); calc();
+
+  /* prototype: gap finder */
+  const CATS = ['Supper clubs', 'Run clubs', 'Workshops', 'Game nights', 'Comedy', 'Sound baths'];
+  const SHORT = ['Supper', 'Run', 'Craft', 'Games', 'Comedy', 'Sound'];
+  const CITY = {
+    'Bengaluru': ['Indiranagar', 'Koramangala', 'HSR Layout', 'Whitefield', 'JP Nagar'],
+    'Mumbai': ['Bandra', 'Andheri West', 'Lower Parel', 'Powai', 'Colaba'],
+    'Delhi NCR': ['Hauz Khas', 'Gurugram', 'Connaught Place', 'Noida', 'Saket']
+  };
+  const MOVES = {
+    'Supper clubs': ['List home chefs and supper clubs running on Instagram and other platforms', 'Pitch 0% commission with their own numbers', 'Pair 2 of them with a café that has quiet weeknights'],
+    'Run clubs': ['List local run clubs and their weekend routes', 'Offer free listing for the run, paid for the post-run social', 'Ask the club lead to bring one more club'],
+    'Workshops': ['List studios and teachers already running classes', 'Set up multi-slot events and group discounts with them', 'Tie up with a studio for a monthly slot'],
+    'Game nights': ['List board game cafés and quiz hosts', 'Pitch recurring weekly nights, not one-offs', 'Introduce a brand partner after event three'],
+    'Comedy': ['List open-mic hosts and comedy collectives', 'Pitch 48-hour payouts and custom links', 'Find two venues with a free weeknight'],
+    'Sound baths': ['List wellness studios and practitioners', 'Set them up on the host ladder to event three', 'Invite them to the next host meetup']
+  };
+  /* deterministic sample numbers */
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const DATA = {};
+  Object.entries(CITY).forEach(([c, hoods]) => { DATA[c] = hoods.map(() => CATS.map(() => { const hosts = Math.floor(rnd() * 9), demand = Math.floor(10 + rnd() * 70); return { hosts, demand }; })); });
+  const gapOf = d => d.demand / 10 - d.hosts; /* demand per 10 searches vs live hosts */
+  const tone = g => g >= 4 ? ['#FF7A59', '#111014', 'Big gap'] : g >= 1.5 ? ['#FFD9CC', '#111014', 'Some gap'] : g >= -2 ? ['#EEE8FF', '#111014', 'Covered'] : ['#6D3BFC', '#FFFFFF', 'Strong supply'];
+  let city = 'Bengaluru', sel = null; const picked = new Map();
+  const tabs = R('tabs'), heat = R('heat'), det = R('detail'), demo = R('demo');
+  tabs.innerHTML = Object.keys(CITY).map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
+  const bestCell = () => { let b = [0, 0], bg = -99; DATA[city].forEach((r, i) => r.forEach((d, j) => { const g = gapOf(d); if (g > bg) { bg = g; b = [i, j]; } })); return b; };
+  const drawGrid = () => {
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === city));
+    let k = 0;
+    heat.innerHTML = '<span></span>' + CATS.map((c, j) => `<span class="ch"><span class="lg">${c}</span><span class="sh">${SHORT[j]}</span></span>`).join('') + CITY[city].map((h, i) => `<span class="rh">${h}</span>` + CATS.map((c, j) => {
+      const d = DATA[city][i][j], [bg, fg, lab] = tone(gapOf(d)), key = `${city}|${i}|${j}`, on = sel && sel[0] === i && sel[1] === j;
+      return `<button type="button" class="cell${picked.has(key) ? ' picked' : ''}" style="--bg:${bg};--fg:${fg};--i:${k++}" data-i="${i}" data-j="${j}" aria-pressed="${on}" aria-label="${h}, ${c}: ${d.hosts} live hosts, ${lab}">${d.hosts}</button>`;
+    }).join('')).join('');
+  };
+  const drawDetail = () => {
+    if (!sel) { det.innerHTML = '<span class="tag">Pick a cell</span><h3>Tap any neighbourhood and category</h3><p style="color:var(--muted);font-size:15px">Each number is live hosts. Orange means people want it and few hosts run it.</p>'; return; }
+    const [i, j] = sel, d = DATA[city][i][j], g = gapOf(d), [, , lab] = tone(g), hood = CITY[city][i], cat = CATS[j], key = `${city}|${i}|${j}`;
+    const target = Math.max(1, Math.round(Math.max(g, 0) / 2) || 1);
+    det.innerHTML = `<span class="tag">${lab}</span><h3>${cat} in ${hood}</h3>
+      <div class="nums"><div><b>${d.hosts}</b><span>live hosts</span></div><div><b>${d.demand}</b><span>searches a week</span></div><div><b>${target}</b><span>hosts to sign</span></div></div>
+      <ol>${MOVES[cat].map(m => `<li>${m}</li>`).join('')}</ol>
+      <button type="button" class="add${picked.has(key) ? ' on' : ''}" id="add">${picked.has(key) ? '✓ In this week’s targets' : '+ Add to this week’s targets'}</button>`;
+    R('add').addEventListener('click', () => { picked.has(key) ? picked.delete(key) : picked.set(key, target); drawGrid(); drawDetail(); drawWeek(); R('add').focus(); });
+  };
+  const drawWeek = () => {
+    const n = picked.size, hosts = [...picked.values()].reduce((a, b) => a + b, 0);
+    R('week').innerHTML = n ? `This week: <b>${n}</b> gap${n > 1 ? 's' : ''} to chase · <b>${hosts}</b> host${hosts > 1 ? 's' : ''} to sign · tracked in the CRM, shared every Monday` : 'No targets yet. Add a gap to build this week’s outreach plan.';
+  };
+  heat.addEventListener('click', e => { const b = e.target.closest('.cell'); if (!b) return; sel = [+b.dataset.i, +b.dataset.j]; drawGrid(); drawDetail(); heat.querySelector(`.cell[data-i="${sel[0]}"][data-j="${sel[1]}"]`).focus(); });
+  const intro = () => { if (still) return; demo.classList.remove('intro'); void demo.offsetWidth; demo.classList.add('intro'); setTimeout(() => demo.classList.remove('intro'), 1400); };
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; city = b.dataset.c; sel = bestCell(); drawGrid(); drawDetail(); intro(); });
+  R('reset').addEventListener('click', () => { picked.clear(); city = 'Bengaluru'; sel = bestCell(); drawGrid(); drawDetail(); drawWeek(); intro(); });
+  sel = bestCell(); drawGrid(); drawDetail(); drawWeek();
+
+  /* reveal on scroll */
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    const el = en.target; el.classList.add('in'); io.unobserve(el);
+    el.querySelectorAll('[data-to]').forEach(countUp);
+    if (el === demo) intro();
+  }), { threshold: 0.18, rootMargin: '0px 0px -40px 0px' }) : null;
+  const revs = [...document.querySelectorAll('.reveal')];
+  revs.forEach(el => { const sib = [...el.parentElement.children].filter(c => c.classList.contains('reveal')); const k = sib.indexOf(el); if (k > 0 && !el.style.getPropertyValue('--d')) el.style.setProperty('--d', Math.min(k, 4) * 0.08 + 's'); });
+  if (io) revs.forEach(el => io.observe(el)); else revs.forEach(el => el.classList.add('in'));
+
+  /* nav highlight and progress */
+  const navLinks = [...document.querySelectorAll('.links a')];
+  const spy = () => { let cur = null; navLinks.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s && s.getBoundingClientRect().top < 120) cur = a; }); navLinks.forEach(a => a.classList.toggle('on', a === cur)); };
+  const bar = document.querySelector('.progress');
+  const prog = () => bar.style.setProperty('--p', (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4));
+  addEventListener('scroll', () => { spy(); prog(); }, { passive: true }); spy(); prog();
+}
+</script>
+</body></html>
