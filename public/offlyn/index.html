@@ -106,20 +106,145 @@ a { color: inherit; }
 .meters small { font-size: 10px; color: #6E6980; }
 .chips { display: none; }
 
-/* before → after flip rows */
-.rows { max-width: 1240px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
-.row { perspective: 900px; }
-.row .k { display: block; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin-bottom: 7px; }
-.card { position: relative; height: 104px; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3,1.4,.6,1); transition-delay: var(--d); }
-.on .card { transform: rotateX(-180deg); }
-.face { position: absolute; inset: 0; border-radius: 16px; padding: 13px 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; font-size: 14px; line-height: 1.32; font-weight: 600; display: flex; flex-direction: column; justify-content: space-between; }
-.face em { font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-.face.b { background: var(--ink2); color: #8C879C; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
-.face.b em { color: #5E5870; }
-.face.a { background: var(--v); color: #fff; transform: rotateX(180deg); }
-.face.a em { color: var(--lime); }
-.row:nth-child(even) .face.a { background: #E8FFAE; color: var(--ink); }
-.row:nth-child(even) .face.a em { color: var(--v); }
+/* cue */
+.cue { justify-self: center; display: inline-flex; gap: 10px; align-items: center; font-weight: 800; font-size: 15px; text-decoration: none; color: var(--lime); padding: 12px 20px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(205,245,107,.4); }
+.cue span { display: inline-block; animation: bob 1s ease-in-out infinite; }
+.cue:hover { background: rgba(205,245,107,.1); }
+
+/* offer: the JD, line by line */
+.cov { position: sticky; top: 56px; z-index: 6; display: flex; align-items: center; gap: 14px; width: max-content; max-width: 100%; margin: 0 0 18px; padding: 10px 16px; border-radius: 999px; background: rgba(21,19,28,.92); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(0,0,0,.4), inset 0 0 0 1px rgba(255,255,255,.08); }
+.cov-t { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.cov-bar { display: flex; gap: 3px; }
+.cov-bar i { width: 12px; height: 12px; border-radius: 3px; background: #2C2638; transition: background .3s, transform .3s, box-shadow .3s; }
+.cov-bar i.lit { background: var(--c); transform: scale(1.15); box-shadow: 0 0 10px var(--c); }
+.cov b { font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums; min-width: 48px; }
+.cov.full b { color: var(--lime); }
+.pls { position: relative; padding-left: 34px; }
+.pls::before { content: ''; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: #221E2C; }
+.pls::after { content: ''; position: absolute; left: 9px; top: 10px; width: 3px; height: var(--fill, 0%); max-height: calc(100% - 20px); border-radius: 3px; background: linear-gradient(#9B7BFF, #FF7A59, #FFC94D, #CDF56B, #6D3BFC, #fff); transition: height .5s ease-out; }
+.pl { position: relative; display: grid; grid-template-columns: 250px minmax(0, 1fr) 250px; gap: 30px; padding: 34px 0; border-top: 1px solid rgba(255,255,255,.07); }
+.pl::before { content: ''; position: absolute; left: -32px; top: 46px; width: 16px; height: 16px; border-radius: 50%; background: #221E2C; border: 3px solid var(--ink-bg, #0B0A10); transition: background .3s, box-shadow .3s; }
+.pl.in::before { background: var(--c); box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 25%, transparent), 0 0 24px var(--c); }
+.pl-h { display: grid; align-content: start; gap: 6px; }
+.pl-n { font-size: 13px; font-weight: 800; color: var(--c); letter-spacing: .1em; }
+.pl-h h3 { font-size: clamp(40px, 3.9vw, 54px); font-weight: 900; letter-spacing: -.05em; line-height: .9; color: var(--c); opacity: .15; transform: translateX(-24px); transition: opacity .5s, transform .6s cubic-bezier(.2,.9,.2,1); }
+.pl.in h3 { opacity: 1; transform: none; }
+.pl-with { justify-self: start; display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 800; color: #fff; padding: 6px 11px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--c); opacity: 0; transform: translateY(8px); transition: opacity .4s 1.1s, transform .4s 1.1s; }
+.pl-with i { font-style: normal; font-weight: 700; color: var(--c); }
+.pl.in .pl-with { opacity: 1; transform: none; }
+.pl-cov { justify-self: start; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: #1D1A26; color: var(--mute); }
+.ask { font-size: 15px; line-height: 1.5; color: #8C879C; padding-left: 14px; border-left: 3px solid #2C2638; margin-bottom: 20px; opacity: 0; transition: opacity .5s .15s; }
+.ask em { display: block; font-style: normal; font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #5E5870; margin-bottom: 4px; }
+.pl.in .ask { opacity: 1; }
+.give-h { font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--c); margin-bottom: 10px; }
+.give { list-style: none; display: grid; gap: 10px; }
+.give li { position: relative; padding-left: 32px; font-size: 17px; font-weight: 700; line-height: 1.35; opacity: 0; transform: translateX(-26px); transition: opacity .4s, transform .5s cubic-bezier(.2,.9,.2,1); transition-delay: calc(.35s + var(--i) * .14s); }
+.give li::before { content: '✓'; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: var(--ink); font-size: 12px; font-weight: 900; display: grid; place-items: center; transform: scale(0); transition: transform .4s cubic-bezier(.34,1.56,.64,1); transition-delay: calc(.45s + var(--i) * .14s); }
+.pl.in .give li { opacity: 1; transform: none; }
+.pl.in .give li::before { transform: none; }
+.pr { align-self: start; border-radius: 22px; padding: 20px 20px 18px; background: var(--c); color: var(--ink); display: grid; gap: 6px; transform: rotate(-4deg) scale(.6); opacity: 0; transition: transform .5s cubic-bezier(.34,1.56,.64,1) .9s, opacity .3s .9s; box-shadow: 0 20px 50px -18px var(--c); }
+.pl.in .pr { transform: rotate(-2deg); opacity: 1; }
+.pl:nth-child(even).in .pr { transform: rotate(2deg); }
+.pr small { font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; opacity: .65; }
+.pr b { font-size: 58px; font-weight: 900; letter-spacing: -.06em; line-height: .9; }
+.pr span { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.pr em { font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .65; }
+
+/* the twist: team layer */
+.teamline { font-size: clamp(15px, 1.5vw, 19px); font-weight: 700; color: var(--lime); margin-top: 10px; max-height: 0; opacity: 0; overflow: hidden; transform: translateY(-8px); transition: opacity .5s, transform .5s, max-height .5s; }
+.team .teamline { max-height: 60px; opacity: 1; transform: none; }
+.teamg { opacity: 0; transition: opacity .4s; pointer-events: none; }
+.team .teamg { opacity: 1; }
+.hubbox { fill: rgba(11,10,16,.78); stroke: rgba(185,166,255,.45); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; transform: scale(.7); transition: transform .5s cubic-bezier(.34,1.56,.64,1) .4s; }
+.team .hubbox { transform: none; }
+.hubt { font: 800 10px var(--sans); letter-spacing: .2em; fill: #9C97AD; text-anchor: middle; }
+.lk { fill: none; stroke: rgba(255,255,255,.28); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .8s ease; }
+.team .lk { stroke-dashoffset: 0; transition-delay: var(--d); }
+.lk.tk { stroke: rgba(255,255,255,.55); stroke-width: 2.5; }
+.flow { opacity: 0; transition: opacity .4s 1.2s; }
+.team .flow { opacity: 1; }
+.tn { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+.team .tn { transform: none; transition-delay: var(--d); }
+.tt { font: 800 12px var(--sans); fill: #fff; text-anchor: middle; }
+.ring { transform-box: fill-box; transform-origin: center; opacity: 0; }
+.team .ring { animation: pingS 1.8s ease-out infinite; animation-delay: 1.2s; }
+@keyframes pingS { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+.me { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+.team .me { transform: none; }
+.met { font: 900 14px var(--sans); fill: var(--ink); text-anchor: middle; letter-spacing: .04em; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0 20px; max-height: 0; opacity: 0; overflow: hidden; background: #120F19; transition: max-height .5s, opacity .5s, padding .5s; }
+.team .legend { max-height: 120px; opacity: 1; padding: 12px 20px 2px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--mute); }
+.legend b { color: #fff; font-weight: 800; }
+.legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+
+/* ───────── tools ───────── */
+.tool { background: var(--ink2); border-radius: 28px; padding: clamp(20px, 3vw, 34px); display: grid; gap: 22px; margin-bottom: 18px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 40px 80px -50px rgba(109,59,252,.6); }
+.tool-h { display: grid; gap: 8px; max-width: 680px; }
+.tool-k { justify-self: start; font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); background: var(--c); padding: 6px 12px; border-radius: 999px; }
+.tool-h h3 { font-size: clamp(26px, 3vw, 40px); font-weight: 900; letter-spacing: -.04em; line-height: 1; }
+.tool-h p { color: var(--mute); font-size: 16px; line-height: 1.5; }
+.t-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.t-bar b { font-size: 18px; font-weight: 800; }
+.t-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.t-tabs button { padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18); transition: background .2s, color .2s; }
+.t-tabs button:hover { box-shadow: inset 0 0 0 1.5px var(--v2); }
+.t-tabs button[aria-pressed=true] { background: var(--lime); color: var(--ink); box-shadow: none; }
+.t-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.heat { display: grid; grid-template-columns: 120px repeat(6, minmax(0,1fr)); gap: 6px; font-size: 12.5px; }
+.heat .ch { font-weight: 700; color: var(--mute); text-align: center; align-self: end; line-height: 1.2; padding-bottom: 4px; }
+.ch .sh { display: none; }
+.heat .rh { font-weight: 700; display: flex; align-items: center; line-height: 1.2; color: #E4E0EE; }
+.cell { height: 50px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--bg); color: var(--fg); transition: transform .2s, box-shadow .2s; position: relative; }
+.cell:hover { transform: scale(1.08); z-index: 1; }
+.cell[aria-pressed=true] { box-shadow: 0 0 0 3px #fff, 0 0 24px rgba(255,255,255,.4); transform: scale(1.08); z-index: 1; }
+.cell.picked::after { content: '✓'; position: absolute; top: 3px; right: 6px; font-size: 11px; }
+.tool.intro .cell { animation: cellin .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 22ms); }
+@keyframes cellin { from { opacity: 0; transform: scale(.4) rotate(-8deg); } }
+.t-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: var(--mute); margin-top: 14px; }
+.t-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
+.detail { border-radius: 20px; background: #1E1A28; padding: 22px; display: grid; gap: 12px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+.detail.pop { animation: dpop .45s cubic-bezier(.34,1.56,.64,1); }
+@keyframes dpop { from { transform: scale(.95); opacity: .4; } }
+.detail .tag { justify-self: start; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; background: var(--lime); color: var(--ink); }
+.detail h3 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.nums div { background: #2A2536; border-radius: 14px; padding: 10px 12px; }
+.nums b { display: block; font-size: 24px; font-weight: 900; letter-spacing: -.02em; }
+.nums span { font-size: 12px; color: var(--mute); }
+.detail ol { padding-left: 20px; display: grid; gap: 6px; font-size: 14.5px; line-height: 1.4; color: #E4E0EE; }
+.detail .add { justify-self: start; background: var(--v); color: #fff; font-weight: 800; font-size: 14px; padding: 12px 18px; border-radius: 999px; transition: background .2s, transform .2s; }
+.detail .add:hover { transform: translateY(-2px); background: #7F55FF; }
+.detail .add.on { background: var(--lime); color: var(--ink); }
+.week { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.08); padding-top: 16px; font-size: 14.5px; color: var(--mute); }
+.week b { color: var(--lime); }
+.week .reset { padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18); }
+.t-note { font-size: 13px; color: #6E6980; line-height: 1.5; }
+.calc { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 36px; align-items: center; }
+.ctl { display: grid; gap: 22px; }
+.ctl label { display: grid; gap: 10px; font-size: 14px; color: #C4BFD3; }
+.ctl label span { display: flex; justify-content: space-between; }
+.ctl output { color: #fff; font-weight: 800; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 99px; background: linear-gradient(90deg, var(--lime) var(--f, 50%), #3A3644 var(--f, 50%)); outline-offset: 6px; cursor: pointer; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 5px solid var(--v); box-shadow: 0 6px 16px rgba(0,0,0,.4); transition: transform .15s; }
+input[type=range]:active::-webkit-slider-thumb { transform: scale(1.2); }
+input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 5px solid var(--v); }
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.vs > div { border-radius: 20px; padding: 22px; display: grid; gap: 6px; }
+.vs .them { background: #26232E; color: #B7B2C6; }
+.vs .them b { text-decoration: line-through; text-decoration-color: var(--coral); text-decoration-thickness: 3px; }
+.vs .us { background: var(--v); position: relative; overflow: hidden; }
+.vs .us::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.18) 50%, transparent 62%); background-size: 260% 100%; animation: sweep 5s ease-in-out infinite; }
+@keyframes sweep { 0% { background-position: 160% 0; } 45%, 100% { background-position: -60% 0; } }
+.vs .t { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.vs b { font-size: clamp(26px, 3vw, 36px); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.vs small { font-size: 13px; opacity: .8; }
+.gain { grid-column: 1 / -1; background: var(--lime); color: var(--ink); display: flex !important; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.gain b { font-size: clamp(30px, 3.6vw, 46px); }
+.gain.bump { animation: bump .35s cubic-bezier(.34,1.56,.64,1); }
+@keyframes bump { 50% { transform: scale(1.03); box-shadow: 0 0 40px rgba(205,245,107,.5); } }
+.t-measure { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--mute); }
+.t-measure span { border: 1px solid rgba(205,245,107,.4); background: rgba(205,245,107,.07); border-radius: 999px; padding: 5px 12px; color: #E9F9C4; }
 
 /* flash, shake, burst */
 .flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 60; }
@@ -130,16 +255,10 @@ a { color: inherit; }
 .burst { position: fixed; width: 10px; height: 14px; border-radius: 2px; z-index: 61; pointer-events: none; background: var(--c); animation: burst 1.1s cubic-bezier(.1,.7,.3,1) forwards; }
 @keyframes burst { to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
 
-/* ───────── proof ───────── */
+/* ───────── sections ───────── */
 .sec { padding: 13vh max(16px, 4vw); max-width: 1240px; margin: 0 auto; }
 .sec-h { font-size: clamp(34px, 5.4vw, 76px); font-weight: 900; letter-spacing: -.05em; line-height: .95; margin: 12px 0 5vh; }
 .sec-h .it { color: var(--lime); }
-.proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.pf { border-radius: 22px; padding: 24px 20px; background: var(--ink2); display: grid; gap: 10px; align-content: start; min-height: 220px; }
-.pf:nth-child(1) { background: var(--v); } .pf:nth-child(3) { background: var(--lime); color: var(--ink); }
-.pf b { font-size: clamp(54px, 6.4vw, 92px); font-weight: 900; letter-spacing: -.06em; line-height: .85; }
-.pf span { font-size: 16px; font-weight: 700; line-height: 1.25; }
-.pf small { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
 .rv { opacity: 0; transform: translateY(50px) scale(.96); transition: opacity .5s, transform .6s cubic-bezier(.2,.9,.2,1); transition-delay: var(--d, 0s); }
 .rv.in { opacity: 1; transform: none; }
 
@@ -169,13 +288,15 @@ a { color: inherit; }
 .foot { text-align: center; color: #6E6980; font-size: 12px; line-height: 1.6; padding: 26px 16px 40px; }
 
 @media (max-width: 900px) {
-  .rows { grid-template-columns: 1fr; gap: 8px; }
-  .row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 10px; }
-  .row .k { margin: 0; font-size: 10px; }
-  .card { height: 70px; }
-  .face { font-size: 13.5px; padding: 10px 12px; }
-  .proof { grid-template-columns: 1fr 1fr; }
-  .pf { min-height: 0; }
+  .t-grid, .calc { grid-template-columns: 1fr; }
+  .pl { grid-template-columns: 1fr; gap: 16px; padding: 28px 0; }
+  .pl-h { grid-template-columns: auto 1fr; align-items: baseline; column-gap: 10px; }
+  .pl-h .pl-cov, .pl-h .pl-with { grid-column: 1 / -1; }
+  .pr { justify-self: start; max-width: 320px; }
+  .give li { font-size: 16px; }
+  .cov { top: 50px; gap: 10px; padding: 8px 12px; }
+  .cov-bar i { width: 9px; height: 9px; }
+  .cov-t { font-size: 10px; }
   .fuse { grid-template-columns: 1fr; gap: 26px; padding: 0 0 0 40px; }
   .fuse::before, .fuse::after { top: 0; bottom: 0; left: 9px; right: auto; width: 4px; height: auto; }
   .fuse::after { transform: scaleY(0); transform-origin: top; }
@@ -187,14 +308,20 @@ a { color: inherit; }
   .sw { width: 108px; height: 54px; } .sw::after { width: 42px; height: 42px; top: 6px; left: 6px; } .on .sw::after { transform: translateX(54px); }
   .hint { right: auto; left: 0; font-size: 17px; }
   .city-box { border-radius: 18px; }
-  .pin, .sign, .tag-off, .hint { display: none; }
+  .pin, .sign, .tag-off, .hint, .tt, .hubt { display: none; }
+  .legend { padding: 0 12px; } .team .legend { padding: 10px 12px 2px; } .legend span { font-size: 12px; }
   .meters { grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px 12px; }
   .meters small { display: none; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 12px; background: #120F19; }
   .chips span { font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 999px; background: #221E2C; color: #5E5870; transition: background .3s, color .3s; transition-delay: var(--d); }
   .on .chips span { background: var(--v); color: #fff; }
   .on .chips span:nth-child(even) { background: var(--lime); color: var(--ink); }
-  .proof { grid-template-columns: 1fr; }
+  .heat { grid-template-columns: 78px repeat(6, minmax(0,1fr)); gap: 4px; font-size: 11px; }
+  .cell { height: 40px; font-size: 12px; border-radius: 9px; }
+  .ch .lg { display: none; } .ch .sh { display: inline; }
+  .heat .ch { font-size: 9.5px; }
+  .vs { grid-template-columns: 1fr 1fr; gap: 8px; } .vs > div { padding: 14px; }
+  .stage { align-content: start; min-height: 0; padding-bottom: 8vh; } .cue { margin-top: 8px; }
   .top span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -225,7 +352,7 @@ a { color: inherit; }
 <main>
 <section class="stage" id="stage" aria-label="Before and after">
   <div class="stage-h">
-    <h1 class="headline">Offlyn, <span class="swap it" id="swap">without me.</span></h1>
+    <div><h1 class="headline">Offlyn, <span class="swap it" id="swap">without me.</span></h1><p class="teamline">Not a solo act. I’m the bridge between hosts and the team.</p></div>
     <div class="sw-wrap">
       <span class="sw-lbl l">Before</span>
       <button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Alisha joins Offlyn"></button>
@@ -235,7 +362,12 @@ a { color: inherit; }
   </div>
 
   <div class="city-box">
-    <svg class="city" id="city" viewBox="0 40 1200 460" role="img" aria-label="A city block at night. Before: dark, empty venues. After: venues light up with Offlyn events and crowds."></svg>
+    <svg class="city" id="city" viewBox="0 40 1200 460" role="img" aria-label="A city block at night. Before: dark, empty venues. After: venues light up with Offlyn events and crowds, and Alisha links the hosts to the Offlyn team: product, brands and founders."></svg>
+    <div class="legend" aria-label="How I work with the team">
+      <span style="--c:#FF7A59"><i></i>Host feedback <b>→ Product</b></span>
+      <span style="--c:#CDF56B"><i></i>Brand activations <b>→ hosts’ events</b></span>
+      <span style="--c:#B9A6FF"><i></i>Weekly numbers <b>→ Founders</b></span>
+    </div>
     <div class="meters" aria-hidden="true">
       <div class="mt" style="--off:26%;--on:84%"><span>Hosts on Offlyn</span><i></i></div>
       <div class="mt" style="--off:22%;--on:90%"><span>Events every week</span><i></i></div>
@@ -245,25 +377,85 @@ a { color: inherit; }
     <div class="chips" id="chips" aria-hidden="true"></div>
   </div>
 
-  <div class="rows" id="rows">
-    <div class="row" style="--d:.05s"><span class="k">Finding hosts</span><div class="card"><div class="face b"><em>Before</em>Hosts find Offlyn by chance.</div><div class="face a"><em>With me</em>I map each area’s gaps and go sign the hosts who fill them.</div></div></div>
-    <div class="row" style="--d:.15s"><span class="k">Switching</span><div class="card"><div class="face b"><em>Before</em>“Moving platforms is a hassle.”</div><div class="face a"><em>With me</em>0% pitch, and I set up their first event with them.</div></div></div>
-    <div class="row" style="--d:.25s"><span class="k">First event</span><div class="card"><div class="face b"><em>Before</em>New hosts figure it out alone.</div><div class="face a"><em>With me</em>Launch kit, plus a check-in after event 1.</div></div></div>
-    <div class="row" style="--d:.35s"><span class="k">Staying</span><div class="card"><div class="face b"><em>Before</em>Some try once and drift away.</div><div class="face a"><em>With me</em>A ladder to event 3, where brand deals start.</div></div></div>
-    <div class="row" style="--d:.45s"><span class="k">Scaling</span><div class="card"><div class="face b"><em>Before</em>Growth is one host at a time.</div><div class="face a"><em>With me</em>Hosts refer hosts, and every city gets a playbook.</div></div></div>
+  <a class="cue" href="#offer">So what exactly do I do? <span>↓</span></a>
+</section>
+
+<!-- OFFER -->
+<section class="sec offer" id="offer" aria-label="What I will deliver">
+  <p class="kick rv">The Growth Manager, Hosts JD, line by line</p>
+  <h2 class="sec-h rv" style="--d:.08s">What you get <span class="it">when you hire me.</span></h2>
+  <div class="cov" id="cov" aria-live="polite"><span class="cov-t">JD covered</span><span class="cov-bar" id="covbar"></span><b id="covn">0/16</b></div>
+  <div class="pls" id="pls">
+    <article class="pl" data-lines="2" style="--c:#9B7BFF;--ink:#0B0A10">
+      <div class="pl-h"><span class="pl-n">01</span><h3>Find</h3><span class="pl-cov">covers 2 JD lines</span><span class="pl-with"><i>with</i>Product (data)</span></div>
+      <div class="pl-b"><p class="ask"><em>The JD asks</em>Map host supply across neighbourhoods, categories and competitor platforms. Use data to find the gaps.</p><p class="give-h">What I’ll deliver</p><ul class="give"><li style="--i:0">A live gap map for each city: area × category × competitor</li><li style="--i:1">A ranked prospect list, refreshed every week</li><li style="--i:2">Targets aimed at what each area is missing</li></ul></div>
+      <div class="pr"><small>Done it before</small><b>1st</b><span>funnel dashboard at the company, built from scattered data</span><em>DivineAPI</em></div>
+    </article>
+    <article class="pl" data-lines="2" style="--c:#FF7A59;--ink:#0B0A10">
+      <div class="pl-h"><span class="pl-n">02</span><h3>Sign</h3><span class="pl-cov">covers 2 JD lines</span><span class="pl-with"><i>with</i>Founders (targets)</span></div>
+      <div class="pl-b"><p class="ask"><em>The JD asks</em>Outreach through DMs, calls, referrals and meetings. Run campaigns to move hosts over from other platforms.</p><p class="give-h">What I’ll deliver</p><ul class="give"><li style="--i:0">Daily outreach: DMs, calls and walk-ins at hosts’ events</li><li style="--i:1">A 0% switch kit: earnings calculator, and I set up their first listing with them</li><li style="--i:2">Every host tracked from first chat to first event</li></ul></div>
+      <div class="pr"><small>Done it before</small><b data-to="4">4</b><span>markets brought onto one standard, when each team wanted its own rules</span><em>S&amp;P Global</em></div>
+    </article>
+    <article class="pl" data-lines="1" style="--c:#FFC94D;--ink:#0B0A10">
+      <div class="pl-h"><span class="pl-n">03</span><h3>Activate</h3><span class="pl-cov">covers 1 JD line</span><span class="pl-with"><i>with</i>Product (listing tools)</span></div>
+      <div class="pl-b"><p class="ask"><em>The JD asks</em>Onboard new hosts and get them listing recurring events, not just one-offs.</p><p class="give-h">What I’ll deliver</p><ul class="give"><li style="--i:0">A launch kit: listing, pricing and promotion checklist</li><li style="--i:1">A recurring slot set up from day one</li><li style="--i:2">A check-in right after their first event</li></ul></div>
+      <div class="pr"><small>Done it before</small><b data-to="18" data-pre="−" data-suf="%">−18%</b><span>drop-off from activation to conversion</span><em>S&amp;P Global</em></div>
+    </article>
+    <article class="pl" data-lines="4" style="--c:#CDF56B;--ink:#0B0A10">
+      <div class="pl-h"><span class="pl-n">04</span><h3>Keep</h3><span class="pl-cov">covers 4 JD lines</span><span class="pl-with"><i>with</i>Product + Brands</span></div>
+      <div class="pl-b"><p class="ask"><em>The JD asks</em>Build real relationships, run check-ins and monthly feedback, re-engage quiet hosts, keep top hosts exclusive, and make brand activations go smoothly.</p><p class="give-h">What I’ll deliver</p><ul class="give"><li style="--i:0">I show up at hosts’ events, every week</li><li style="--i:1">Monthly feedback, passed straight to product and brands</li><li style="--i:2">An early alert when a host goes quiet, then a win-back</li><li style="--i:3">Top hosts get brand deals first, so they stay exclusive</li></ul></div>
+      <div class="pr"><small>Done it before</small><b data-to="60" data-suf="+">60+</b><span>tailored re-engagement messages for inactive users</span><em>DivineAPI</em></div>
+    </article>
+    <article class="pl" data-lines="4" style="--c:#6D3BFC;--ink:#FFFFFF">
+      <div class="pl-h"><span class="pl-n">05</span><h3>Multiply</h3><span class="pl-cov">covers 4 JD lines</span><span class="pl-with"><i>with</i>Brands + communities</span></div>
+      <div class="pl-b"><p class="ask"><em>The JD asks</em>Build a host referral loop, venue tie-ups, partnerships with communities and creators, and host meetups and masterclasses.</p><p class="give-h">What I’ll deliver</p><ul class="give"><li style="--i:0">Host-brings-host referral rewards</li><li style="--i:1">Venue tie-ups with cafés, breweries, studios and co-working spaces</li><li style="--i:2">Clubs and creators with an audience, helped to their first event</li><li style="--i:3">A monthly host meetup and masterclass</li></ul></div>
+      <div class="pr"><small>Done it before</small><b data-to="15" data-suf="+">15+</b><span>events run with faculty and outside institutions, +30% participation</span><em>Fergusson College</em></div>
+    </article>
+    <article class="pl" data-lines="3" style="--c:#FFFFFF;--ink:#0B0A10">
+      <div class="pl-h"><span class="pl-n">06</span><h3>Scale</h3><span class="pl-cov">covers 3 JD lines</span><span class="pl-with"><i>with</i>The whole team, weekly</span></div>
+      <div class="pl-b"><p class="ask"><em>The JD asks</em>Test fast, build a repeatable supply framework, track host and event numbers per city, keep the CRM clean, and share progress weekly.</p><p class="give-h">What I’ll deliver</p><ul class="give"><li style="--i:0">A weekly test, keep or kill</li><li style="--i:1">A city dashboard: hosts, events, repeat rate</li><li style="--i:2">A weekly progress note to the team</li><li style="--i:3">A city-launch playbook: targets, processes, tracking</li></ul></div>
+      <div class="pr"><small>Done it before</small><b data-to="12" data-pre="+" data-suf="%">+12%</b><span>conversion from an experiment roadmap</span><em>WNS</em></div>
+    </article>
   </div>
 </section>
 
-<!-- PROOF -->
-<section class="sec" aria-label="Proof">
-  <p class="kick rv">Can I actually flip it?</p>
-  <h2 class="sec-h rv" style="--d:.08s">I’ve done <span class="it">this before.</span></h2>
-  <div class="proof">
-    <div class="pf rv" style="--d:.0s"><b data-to="12" data-pre="+" data-suf="%">+12%</b><span>conversion from growth experiments</span><small>WNS</small></div>
-    <div class="pf rv" style="--d:.1s"><b data-to="60" data-suf="+">60+</b><span>tailored re-engagement messages for inactive users</span><small>DivineAPI</small></div>
-    <div class="pf rv" style="--d:.2s"><b data-to="4">4</b><span>markets aligned on one standard</span><small>S&amp;P Global</small></div>
-    <div class="pf rv" style="--d:.3s"><b data-to="15" data-suf="+">15+</b><span>events run end to end with partners</span><small>Fergusson College</small></div>
-  </div>
+<!-- TOOLS -->
+<section class="sec tools" id="tools" aria-label="Two tools I would bring">
+  <p class="kick rv">Don’t just read it. Try it.</p>
+  <h2 class="sec-h rv" style="--d:.08s">Two tools I’d bring <span class="it">on day one.</span></h2>
+
+  <article class="tool rv" id="demo">
+    <div class="tool-h"><span class="tool-k" style="--c:#9B7BFF">01 · Find</span><h3>Host supply gap finder</h3><p>Where do people want events, but few hosts run them? Pick a city, tap a cell, and add the gaps you’d chase this week.</p></div>
+    <div class="t-bar"><b>Host supply gaps</b><div class="t-tabs" role="group" aria-label="City" id="tabs"></div></div>
+    <div class="t-grid">
+      <div>
+        <div class="heat" id="heat"></div>
+        <div class="t-legend"><span><i style="background:#FF7A59"></i>Big gap: demand, few hosts</span><span><i style="background:#FFD9CC"></i>Some gap</span><span><i style="background:#EEE8FF"></i>Covered</span><span><i style="background:#6D3BFC"></i>Strong supply</span></div>
+      </div>
+      <div class="detail" id="detail" aria-live="polite"></div>
+    </div>
+    <div class="week"><span id="week"></span><button class="reset" id="reset" type="button">Reset</button></div>
+    <p class="t-note">Sample numbers, made up to show how it works. With real data, demand would come from searches and waitlists, and supply from live hosts. The weekly list goes to the team every Monday.</p>
+  </article>
+
+  <article class="tool rv" style="--d:.05s">
+    <div class="tool-h"><span class="tool-k" style="--c:#FF7A59">02 · Sign</span><h3>The 0% switch calculator</h3><p>What I’d open on a call with a host from another platform: their own numbers, in rupees.</p></div>
+    <div class="calc">
+      <div class="ctl">
+        <label><span>Tickets per event <output id="o-t">30</output></span><input id="r-t" type="range" min="10" max="120" step="5" value="30"></label>
+        <label><span>Ticket price <output id="o-p">₹1,200</output></span><input id="r-p" type="range" min="200" max="3000" step="100" value="1200"></label>
+        <label><span>Events a month <output id="o-e">2</output></span><input id="r-e" type="range" min="1" max="8" step="1" value="2"></label>
+        <label><span>Commission elsewhere <output id="o-c">10%</output></span><input id="r-c" type="range" min="2" max="20" step="1" value="10"></label>
+      </div>
+      <div class="vs" aria-live="polite">
+        <div class="them"><span class="t">Elsewhere, per event</span><b id="v-them">₹32,400</b><small>after commission</small></div>
+        <div class="us"><span class="t">On Offlyn, per event</span><b id="v-us">₹36,000</b><small>0% commission</small></div>
+        <div class="gain" id="gain"><span class="t">The host keeps</span><b><span id="v-gain">₹86,400</span> more a year</b></div>
+      </div>
+    </div>
+    <p class="t-measure">Measure: <span>hosts switched per week</span><span>days from first chat to first live event</span><span>switched hosts reaching event 3</span></p>
+    <p class="t-note">Drag the sliders. The other platform’s commission is an assumption to set per host. Payment fees aren’t included.</p>
+  </article>
 </section>
 
 <!-- 90 DAYS -->
@@ -319,9 +511,9 @@ a { color: inherit; }
   for (let i = 0; i < 46; i++) s += `<circle cx="${(r() * 1200).toFixed(0)}" cy="${(r() * 190).toFixed(0)}" r="${(r() * 1.4 + .4).toFixed(1)}" fill="#fff" opacity="${(r() * .5 + .2).toFixed(2)}"/>`;
   s += `<circle cx="1110" cy="70" r="26" fill="#EDE7FF" opacity=".9"/>`;
   for (let x = 0; x < 1200; x += 46) { const h = 90 + r() * 120; s += `<rect x="${x}" y="${(G - h).toFixed(0)}" width="44" height="${h.toFixed(0)}" fill="#110E18"/>`; }
-  let pins = '', chips = '';
+  let pins = '', chips = ''; const anchors = [];
   const pin = (cx, y, t, d) => {
-    const w = t.length * 7.6 + 34;
+    const w = t.length * 7.6 + 34; anchors.push([cx, y - 34]);
     return `<g class="pin" style="--d:${d}s"><rect x="${cx - w / 2}" y="${y - 34}" width="${w}" height="30" rx="15" fill="#6D3BFC"/><path d="M${cx - 7} ${y - 5} L${cx} ${y + 4} L${cx + 7} ${y - 5}Z" fill="#6D3BFC"/><circle class="pd" cx="${cx - w / 2 + 15}" cy="${y - 19}" r="5" fill="#CDF56B"/><circle cx="${cx - w / 2 + 15}" cy="${y - 19}" r="5" fill="#CDF56B"/><text x="${cx - w / 2 + 26}" y="${y - 14.5}">${t}</text></g>`;
   };
   venues.forEach((v, i) => {
@@ -356,18 +548,44 @@ a { color: inherit; }
   s += '<g class="crowd">';
   for (let i = 0; i < 26; i++) s += `<circle class="walker" cx="0" cy="${G + 42 + (i % 4) * 9}" r="${5 + (i % 3)}" fill="${warm[i % 5]}" style="--t:${(9 + r() * 9).toFixed(1)}s;--dl:-${(r() * 18).toFixed(1)}s"/>`;
   s += '</g>';
-  $('#city').innerHTML = s + pins;
+
+  /* ── the twist: me as the bridge between hosts and the team ── */
+  const ME = [760, 176], team = [['Product', 672, '#FF7A59', 'fb'], ['Brands', 760, '#CDF56B', 'br'], ['Founders', 848, '#B9A6FF', 'wk']], TY = 86;
+  let links = '', dots = '', hub = '';
+  anchors.forEach(([x, y], i) => {
+    const id = 'hl' + i, d = `M${x} ${y} Q ${x} ${ME[1]} ${ME[0]} ${ME[1]}`;
+    links += `<path id="${id}" class="lk" pathLength="1" d="${d}" style="--d:${(i * .07).toFixed(2)}s"/>`;
+    dots += `<circle r="5" fill="#FF7A59"><animateMotion dur="2.6s" begin="${(i * .37).toFixed(2)}s" repeatCount="indefinite"><mpath href="#${id}"/></animateMotion></circle>`;
+    dots += `<circle r="5" fill="#CDF56B"><animateMotion dur="2.6s" begin="${(1.3 + i * .37).toFixed(2)}s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#${id}"/></animateMotion></circle>`;
+  });
+  team.forEach(([n, x, c, k], i) => {
+    const id = 'tl' + i, d = `M${ME[0]} ${ME[1]} L ${x} ${TY}`;
+    links += `<path id="${id}" class="lk tk" pathLength="1" d="${d}" style="--d:${(.5 + i * .1).toFixed(2)}s"/>`;
+    const rev = k === 'br';
+    dots += `<circle r="5" fill="${c}"><animateMotion dur="1.4s" begin="${(i * .45).toFixed(2)}s" repeatCount="indefinite"${rev ? ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"' : ''}><mpath href="#${id}"/></animateMotion></circle>`;
+    hub += `<g class="tn" style="--d:${(.7 + i * .12).toFixed(2)}s"><circle cx="${x}" cy="${TY}" r="17" fill="${c}"/><circle class="ring" cx="${x}" cy="${TY}" r="17" fill="none" stroke="${c}" stroke-width="2"/><text class="tt" x="${x}" y="${TY + 34}">${n}</text></g>`;
+  });
+  const teamSvg = `<g class="teamg">
+    <rect class="hubbox" x="596" y="46" width="328" height="88" rx="22"/>
+    <text class="hubt" x="760" y="64">THE OFFLYN TEAM</text>
+    ${links}<g class="flow">${dots}</g>${hub}
+    <g class="me"><circle class="ring" cx="${ME[0]}" cy="${ME[1]}" r="24" fill="none" stroke="#fff" stroke-width="2"/><circle cx="${ME[0]}" cy="${ME[1]}" r="24" fill="#fff"/><text class="met" x="${ME[0]}" y="${ME[1] + 5}">ME</text></g>
+  </g>`;
+  $('#city').innerHTML = s + pins + teamSvg;
   $('#chips').innerHTML = chips;
 
   /* ── the switch ── */
   const stage = $('#stage'), sw = $('#sw'), swap = $('#swap');
-  let on = false, touched = false;
+  let on = false, touched = false, twist = null;
+  const glitch = () => { if (still) return; swap.classList.remove('glitch'); void swap.offsetWidth; swap.classList.add('glitch'); };
   const set = (v, byUser) => {
     on = v; stage.classList.toggle('on', on); sw.setAttribute('aria-checked', on);
     swap.textContent = on ? 'with me.' : 'without me.';
+    clearTimeout(twist); stage.classList.remove('team');
+    if (on) twist = setTimeout(() => { stage.classList.add('team'); swap.textContent = 'with us.'; glitch(); }, still ? 0 : 2000);
     if (byUser) { touched = true; stage.classList.add('touched'); }
     if (still) return;
-    swap.classList.remove('glitch'); void swap.offsetWidth; swap.classList.add('glitch');
+    glitch();
     if (on) {
       const f = $('#flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
       stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake');
@@ -416,6 +634,86 @@ a { color: inherit; }
   const countUp = el => { const to = +el.dataset.to, pre = el.dataset.pre || '', suf = el.dataset.suf || ''; if (still) return; const s0 = performance.now(); const f = n => { const k = Math.min(1, (n - s0) / 900); el.textContent = pre + Math.round(to * (1 - (1 - k) ** 3)) + suf; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; e.target.classList.add('in'); e.target.querySelectorAll('[data-to]').forEach(countUp); io.unobserve(e.target); }), { threshold: .2 });
   document.querySelectorAll('.rv, #fuse').forEach(el => io.observe(el));
+
+  /* ── offer: coverage meter + journey line ── */
+  const covbar = $('#covbar'), covn = $('#covn'), pls = [...document.querySelectorAll('.pl')];
+  const colors = pls.flatMap(p => Array(+p.dataset.lines).fill(p.style.getPropertyValue('--c')));
+  covbar.innerHTML = colors.map(c => `<i style="--c:${c}"></i>`).join('');
+  const segs = [...covbar.children]; let covered = 0;
+  const cover = n => { const from = covered; covered = Math.min(16, covered + n);
+    for (let i = from; i < covered; i++) setTimeout(() => segs[i].classList.add('lit'), (i - from) * 110);
+    covn.textContent = covered + '/16'; $('#cov').classList.toggle('full', covered === 16); };
+  const pio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const p = e.target; p.classList.add('in'); cover(+p.dataset.lines); p.querySelectorAll('[data-to]').forEach(el => setTimeout(() => countUp(el), 900)); pio.unobserve(p); }), { threshold: .3, rootMargin: '0px 0px -10% 0px' });
+  pls.forEach(p => pio.observe(p));
+  const line = () => { const box = $('#pls').getBoundingClientRect(), k = (innerHeight * .6 - box.top) / box.height; $('#pls').style.setProperty('--fill', Math.max(0, Math.min(100, k * 100)).toFixed(1) + '%'); };
+  addEventListener('scroll', line, { passive: true }); line();
+
+  /* ── tool 1: gap finder ── */
+  const R = id => document.getElementById(id), inr = v => '₹' + Math.round(v).toLocaleString('en-IN');
+  const CATS = ['Supper clubs', 'Run clubs', 'Workshops', 'Game nights', 'Comedy', 'Sound baths'];
+  const SHORT = ['Supper', 'Run', 'Craft', 'Games', 'Comedy', 'Sound'];
+  const CITY = {
+    'Bengaluru': ['Indiranagar', 'Koramangala', 'HSR Layout', 'Whitefield', 'JP Nagar'],
+    'Mumbai': ['Bandra', 'Andheri West', 'Lower Parel', 'Powai', 'Colaba'],
+    'Delhi NCR': ['Hauz Khas', 'Gurugram', 'Connaught Place', 'Noida', 'Saket']
+  };
+  const MOVES = {
+    'Supper clubs': ['List home chefs and supper clubs running on Instagram and other platforms', 'Pitch 0% commission with their own numbers', 'Pair 2 of them with a café that has quiet weeknights'],
+    'Run clubs': ['List local run clubs and their weekend routes', 'Offer free listing for the run, paid for the post-run social', 'Ask the club lead to bring one more club'],
+    'Workshops': ['List studios and teachers already running classes', 'Set up multi-slot events and group discounts with them', 'Tie up with a studio for a monthly slot'],
+    'Game nights': ['List board game cafés and quiz hosts', 'Pitch recurring weekly nights, not one-offs', 'Bring in the brands team after event three'],
+    'Comedy': ['List open-mic hosts and comedy collectives', 'Pitch 48-hour payouts and custom links', 'Find two venues with a free weeknight'],
+    'Sound baths': ['List wellness studios and practitioners', 'Set them up on the host ladder to event three', 'Invite them to the next host meetup']
+  };
+  let seed = 7; const srnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const DATA = {};
+  Object.entries(CITY).forEach(([c, hoods]) => { DATA[c] = hoods.map(() => CATS.map(() => { const hosts = Math.floor(srnd() * 9), demand = Math.floor(10 + srnd() * 70); return { hosts, demand }; })); });
+  const gapOf = d => d.demand / 10 - d.hosts;
+  const tone = g => g >= 4 ? ['#FF7A59', '#0B0A10', 'Big gap'] : g >= 1.5 ? ['#FFD9CC', '#0B0A10', 'Some gap'] : g >= -2 ? ['#EEE8FF', '#0B0A10', 'Covered'] : ['#6D3BFC', '#FFFFFF', 'Strong supply'];
+  let city = 'Bengaluru', sel = null; const picked = new Map();
+  const tabs = R('tabs'), heat = R('heat'), det = R('detail'), demo = R('demo');
+  tabs.innerHTML = Object.keys(CITY).map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
+  const bestCell = () => { let b = [0, 0], bg = -99; DATA[city].forEach((r, i) => r.forEach((d, j) => { const g = gapOf(d); if (g > bg) { bg = g; b = [i, j]; } })); return b; };
+  const drawGrid = () => {
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === city));
+    let k = 0;
+    heat.innerHTML = '<span></span>' + CATS.map((c, j) => `<span class="ch"><span class="lg">${c}</span><span class="sh">${SHORT[j]}</span></span>`).join('') + CITY[city].map((h, i) => `<span class="rh">${h}</span>` + CATS.map((c, j) => {
+      const d = DATA[city][i][j], [bg, fg, lab] = tone(gapOf(d)), key = `${city}|${i}|${j}`, isSel = sel && sel[0] === i && sel[1] === j;
+      return `<button type="button" class="cell${picked.has(key) ? ' picked' : ''}" style="--bg:${bg};--fg:${fg};--i:${k++}" data-i="${i}" data-j="${j}" aria-pressed="${isSel}" aria-label="${h}, ${c}: ${d.hosts} live hosts, ${lab}">${d.hosts}</button>`;
+    }).join('')).join('');
+  };
+  const drawDetail = () => {
+    const [i, j] = sel, d = DATA[city][i][j], g = gapOf(d), [, , lab] = tone(g), hood = CITY[city][i], cat = CATS[j], key = `${city}|${i}|${j}`;
+    const target = Math.max(1, Math.round(Math.max(g, 0) / 2) || 1);
+    det.innerHTML = `<span class="tag">${lab}</span><h3>${cat} in ${hood}</h3>
+      <div class="nums"><div><b>${d.hosts}</b><span>live hosts</span></div><div><b>${d.demand}</b><span>searches a week</span></div><div><b>${target}</b><span>hosts to sign</span></div></div>
+      <ol>${MOVES[cat].map(m => `<li>${m}</li>`).join('')}</ol>
+      <button type="button" class="add${picked.has(key) ? ' on' : ''}" id="add">${picked.has(key) ? '✓ In this week’s targets' : '+ Add to this week’s targets'}</button>`;
+    if (!still) { det.classList.remove('pop'); void det.offsetWidth; det.classList.add('pop'); }
+    R('add').addEventListener('click', () => { picked.has(key) ? picked.delete(key) : picked.set(key, target); drawGrid(); drawDetail(); drawWeek(); R('add').focus(); });
+  };
+  const drawWeek = () => {
+    const n = picked.size, hosts = [...picked.values()].reduce((a, b) => a + b, 0);
+    R('week').innerHTML = n ? `This week: <b>${n}</b> gap${n > 1 ? 's' : ''} to chase · <b>${hosts}</b> host${hosts > 1 ? 's' : ''} to sign · in the CRM, shared with the team every Monday` : 'No targets yet. Add a gap to build this week’s outreach plan.';
+  };
+  const intro = () => { if (still) return; demo.classList.remove('intro'); void demo.offsetWidth; demo.classList.add('intro'); setTimeout(() => demo.classList.remove('intro'), 1400); };
+  heat.addEventListener('click', e => { const b = e.target.closest('.cell'); if (!b) return; sel = [+b.dataset.i, +b.dataset.j]; drawGrid(); drawDetail(); heat.querySelector(`.cell[data-i="${sel[0]}"][data-j="${sel[1]}"]`).focus(); });
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; city = b.dataset.c; sel = bestCell(); drawGrid(); drawDetail(); intro(); });
+  R('reset').addEventListener('click', () => { picked.clear(); city = 'Bengaluru'; sel = bestCell(); drawGrid(); drawDetail(); drawWeek(); intro(); });
+  sel = bestCell(); drawGrid(); drawDetail(); drawWeek();
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { intro(); o.disconnect(); } }), { threshold: .3 }).observe(demo);
+
+  /* ── tool 2: switch calculator ── */
+  const tween = (el, to, fmt) => { const from = +(el.dataset.v || to); el.dataset.v = to; if (still || from === to) { el.textContent = fmt(to); return; } const s0 = performance.now(); cancelAnimationFrame(el._r); const f = n => { const k = Math.min(1, (n - s0) / 350); el.textContent = fmt(from + (to - from) * (1 - (1 - k) ** 3)); if (k < 1) el._r = requestAnimationFrame(f); }; el._r = requestAnimationFrame(f); };
+  const calc = bump => {
+    const t = +R('r-t').value, p = +R('r-p').value, e = +R('r-e').value, c = +R('r-c').value;
+    ['r-t', 'r-p', 'r-e', 'r-c'].forEach(id => { const el = R(id); el.style.setProperty('--f', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); });
+    R('o-t').textContent = t; R('o-p').textContent = inr(p); R('o-e').textContent = e; R('o-c').textContent = c + '%';
+    const gross = t * p, them = gross * (1 - c / 100);
+    tween(R('v-them'), them, inr); tween(R('v-us'), gross, inr); tween(R('v-gain'), (gross - them) * e * 12, inr);
+    if (bump && !still) { const g = R('gain'); g.classList.remove('bump'); void g.offsetWidth; g.classList.add('bump'); }
+  };
+  ['r-t', 'r-p', 'r-e', 'r-c'].forEach(id => R(id).addEventListener('input', () => calc(true))); calc();
 
   playOpen();
 }
