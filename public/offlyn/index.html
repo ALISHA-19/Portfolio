@@ -241,6 +241,15 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .vs .them b { text-decoration: line-through; text-decoration-color: var(--coral); text-decoration-thickness: 3px; }
 .vs .us { background: var(--v); position: relative; overflow: hidden; }
 .vs .us::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.18) 50%, transparent 62%); background-size: 260% 100%; animation: sweep 5s ease-in-out infinite; }
+@media (min-width: 1100px) { .calc { grid-template-columns: minmax(0,.85fr) minmax(0,.95fr) minmax(0,1.1fr); gap: 28px; } .calc .vs { grid-template-columns: 1fr; } .calc .gain b { font-size: 26px; } }
+@media (max-width: 1099px) { .gets { grid-column: 1 / -1; } }
+.gets { border-radius: 20px; padding: 20px 22px 8px; background: rgba(155,123,255,.09); box-shadow: inset 0 0 0 1px rgba(155,123,255,.35); }
+.gets h4 { font-size: 18px; font-weight: 900; letter-spacing: -.02em; margin-bottom: 6px; }
+.gets dl > div { display: grid; grid-template-columns: 92px minmax(0,1fr); gap: 14px; align-items: center; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.09); }
+.gets dt { font-size: 22px; font-weight: 900; letter-spacing: -.03em; line-height: 1.05; color: var(--lime); font-variant-numeric: tabular-nums; }
+.gets dt small { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0; margin-top: 3px; }
+.gets dd { font-size: 13.5px; line-height: 1.4; color: #C4BFD3; }
+.gets dd b { display: block; color: #fff; font-size: 14.5px; }
 @keyframes sweep { 0% { background-position: 160% 0; } 45%, 100% { background-position: -60% 0; } }
 .vs .t { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
 .vs b { font-size: clamp(26px, 3vw, 36px); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
@@ -467,9 +476,19 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
         <div class="us"><span class="t">On Offlyn, per event</span><b id="v-us">₹36,000</b><small>0% commission</small></div>
         <div class="gain" id="gain"><span class="t">The host keeps</span><b><span id="v-gain">₹86,400</span> more a year</b></div>
       </div>
+      <div class="gets">
+        <h4>What you get on Offlyn</h4>
+        <dl>
+          <div><dt>0%</dt><dd><b>You pay no commission</b>You keep all of your <span id="f-p">₹1,200</span> ticket. At <span id="f-c">10%</span> elsewhere, you’d lose <span id="f-l">₹120</span> on each one.</dd></div>
+          <div><dt>5%</dt><dd><b>Your guest pays this fee</b><span id="f-g">₹60</span> on top of the ticket, so they pay <span id="f-t">₹1,260</span>.</dd></div>
+          <div><dt>48<small>working hours</small></dt><dd><b>Your money comes quickly</b>Paid out after your event ends.</dd></div>
+          <div><dt>15%</dt><dd><b>The brand pays this, not you</b>Brand deals open after 3 events. You keep your full cash deal.</dd></div>
+          <div><dt>₹15,000</dt><dd><b>Help with your first event</b>Up to this much of your costs, with Fund Your First. Terms apply.</dd></div>
+        </dl>
+      </div>
     </div>
     <p class="t-measure">Measure: <span>hosts switched per week</span><span>days from first chat to first live event</span><span>switched hosts reaching event 3</span></p>
-    <p class="t-note">Drag the sliders. The other platform’s commission is an assumption to set per host. Payment fees aren’t included.</p>
+    <p class="t-note">Drag the sliders. The other platform’s commission is an assumption to set per host. Payment fees, and any guest fee elsewhere, aren’t included.</p>
   </article>
 </section>
 
@@ -726,6 +745,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
     R('o-t').textContent = t; R('o-p').textContent = inr(p); R('o-e').textContent = e; R('o-c').textContent = c + '%';
     const gross = t * p, them = gross * (1 - c / 100);
     tween(R('v-them'), them, inr); tween(R('v-us'), gross, inr); tween(R('v-gain'), (gross - them) * e * 12, inr);
+    R('f-p').textContent = inr(p); R('f-c').textContent = c + '%'; R('f-l').textContent = inr(p * c / 100); R('f-g').textContent = inr(p * .05); R('f-t').textContent = inr(p * 1.05);
     if (bump && !still) { const g = R('gain'); g.classList.remove('bump'); void g.offsetWidth; g.classList.add('bump'); }
   };
   ['r-t', 'r-p', 'r-e', 'r-c'].forEach(id => R(id).addEventListener('input', () => calc(true))); calc();
