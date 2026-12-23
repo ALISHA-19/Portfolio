@@ -355,7 +355,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 
 <div class="flash" id="flash" aria-hidden="true"></div>
 
-<header class="top"><div><b>Alisha Chaudhari</b><span> · Growth Manager, Hosts @ Offlyn</span></div><a href="full/">Director’s cut →</a></header>
+<header class="top"><div><b>Alisha Chaudhari</b><span> · for Offlyn: Growth Manager, Hosts</span></div><a href="full/">Director’s cut →</a></header>
 
 <!-- STAGE -->
 <main>
@@ -464,12 +464,12 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
       </div>
       <div class="vs" aria-live="polite">
         <div class="them"><span class="t">Elsewhere, per event</span><b id="v-them">₹32,400</b><small>after commission</small></div>
-        <div class="us"><span class="t">On Offlyn, per event</span><b id="v-us">₹36,000</b><small>0% commission</small></div>
+        <div class="us"><span class="t">On Offlyn, per event</span><b id="v-us">₹36,000</b><small>0% commission<br>Guest pays <span id="v-guest">₹1,260</span> a ticket, with the 5% fee</small></div>
         <div class="gain" id="gain"><span class="t">The host keeps</span><b><span id="v-gain">₹86,400</span> more a year</b></div>
       </div>
     </div>
     <p class="t-measure">Measure: <span>hosts switched per week</span><span>days from first chat to first live event</span><span>switched hosts reaching event 3</span></p>
-    <p class="t-note">Drag the sliders. The other platform’s commission is an assumption to set per host. Payment fees aren’t included.</p>
+    <p class="t-note">Drag the sliders. The other platform’s commission is an assumption to set per host. The host pays nothing; the guest pays Offlyn’s 5% platform fee on top, shown at checkout. The other platform’s payment or guest fees aren’t included.</p>
   </article>
 </section>
 
@@ -725,7 +725,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
     ['r-t', 'r-p', 'r-e', 'r-c'].forEach(id => { const el = R(id); el.style.setProperty('--f', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); });
     R('o-t').textContent = t; R('o-p').textContent = inr(p); R('o-e').textContent = e; R('o-c').textContent = c + '%';
     const gross = t * p, them = gross * (1 - c / 100);
-    tween(R('v-them'), them, inr); tween(R('v-us'), gross, inr); tween(R('v-gain'), (gross - them) * e * 12, inr);
+    tween(R('v-them'), them, inr); tween(R('v-us'), gross, inr); R('v-guest').textContent = inr(p * 1.05); tween(R('v-gain'), (gross - them) * e * 12, inr);
     if (bump && !still) { const g = R('gain'); g.classList.remove('bump'); void g.offsetWidth; g.classList.add('bump'); }
   };
   ['r-t', 'r-p', 'r-e', 'r-c'].forEach(id => R(id).addEventListener('input', () => calc(true))); calc();

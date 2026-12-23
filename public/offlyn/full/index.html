@@ -525,11 +525,11 @@ footer { background: var(--ink); color: #8E89A0; font-size: 13.5px; padding-bloc
         </div>
         <div class="vs" aria-live="polite">
           <div class="them"><span class="t">Elsewhere, per event</span><b id="v-them">₹32,400</b><small>after commission</small></div>
-          <div class="us"><span class="t">On Offlyn, per event</span><b id="v-us">₹36,000</b><small>0% commission</small></div>
+          <div class="us"><span class="t">On Offlyn, per event</span><b id="v-us">₹36,000</b><small>0% commission<br>Guest pays <span id="v-guest">₹1,260</span> a ticket, with the 5% fee</small></div>
           <div class="gain"><span class="t">The host keeps</span><b id="v-gain">₹86,400 more a year</b></div>
         </div>
       </div>
-      <p class="note-s">Drag the sliders. The other platform’s commission is an assumption to set per host. Payment fees aren’t included.</p>
+      <p class="note-s">Drag the sliders. The other platform’s commission is an assumption to set per host. The host pays nothing; the guest pays Offlyn’s 5% platform fee on top, shown at checkout. The other platform’s payment or guest fees aren’t included.</p>
     </div></div>
   </article>
 
@@ -703,7 +703,7 @@ footer { background: var(--ink); color: #8E89A0; font-size: 13.5px; padding-bloc
     [['r-t'], ['r-p'], ['r-e'], ['r-c']].forEach(([id]) => { const el = R(id); el.style.setProperty('--f', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); });
     R('o-t').textContent = t; R('o-p').textContent = inr(p); R('o-e').textContent = e; R('o-c').textContent = c + '%';
     const gross = t * p, them = gross * (1 - c / 100);
-    R('v-them').textContent = inr(them); R('v-us').textContent = inr(gross);
+    R('v-them').textContent = inr(them); R('v-us').textContent = inr(gross); R('v-guest').textContent = inr(p * 1.05);
     R('v-gain').textContent = inr((gross - them) * e * 12) + ' more a year';
   };
   ['r-t', 'r-p', 'r-e', 'r-c'].forEach(id => R(id).addEventListener('input', calc)); calc();
