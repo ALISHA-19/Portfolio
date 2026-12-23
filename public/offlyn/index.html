@@ -244,6 +244,9 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 @media (min-width: 1100px) { .calc { grid-template-columns: minmax(0,.85fr) minmax(0,.95fr) minmax(0,1.1fr); gap: 28px; } .calc .vs { grid-template-columns: 1fr; } .calc .gain b { font-size: 26px; } }
 @media (max-width: 1099px) { .gets { grid-column: 1 / -1; } }
 .vs .us { box-shadow: 0 0 0 3px var(--lime), 0 18px 50px -18px rgba(205,245,107,.45); }
+.vs .bill { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.vs .cut { color: var(--coral); font-weight: 800; padding-bottom: 8px; margin-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,.16); }
+.vs .them b { text-decoration: none; }
 .vs .us .sum { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .vs .us b { font-size: clamp(28px, 3.6vw, 46px); }
 .vs .us .all { justify-self: start; margin-top: 4px; padding: 5px 12px; border-radius: 999px; background: var(--lime); color: var(--ink); font-weight: 800; opacity: 1; }
@@ -477,7 +480,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
         <label><span>Commission elsewhere <output id="o-c">10%</output></span><input id="r-c" type="range" min="2" max="20" step="1" value="10"></label>
       </div>
       <div class="vs" aria-live="polite">
-        <div class="them"><span class="t">Elsewhere, per event</span><b id="v-them">₹32,400</b><small><span id="v-cut">₹3,600</span> goes in commission</small></div>
+        <div class="them"><span class="t">Elsewhere, per event</span><span class="bill"><span>Total sales</span><span id="v-tot">₹36,000</span></span><span class="bill cut"><span><span id="v-pc">10%</span> commission</span><span id="v-cut">− ₹3,600</span></span><b id="v-them">₹32,400</b><small>is what you’re left with</small></div>
         <div class="us"><span class="t">On Offlyn, per event</span><span class="sum" id="v-sum">30 × ₹1,200 =</span><b id="v-us">₹36,000</b><small class="all">You keep 100% of it</small></div>
         <div class="gain" id="gain"><span class="t">The host keeps</span><b><span id="v-gain">₹86,400</span> more a year</b></div>
       </div>
@@ -750,7 +753,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
     R('o-t').textContent = t; R('o-p').textContent = inr(p); R('o-e').textContent = e; R('o-c').textContent = c + '%';
     const gross = t * p, them = gross * (1 - c / 100);
     tween(R('v-them'), them, inr); tween(R('v-us'), gross, inr); tween(R('v-gain'), (gross - them) * e * 12, inr);
-    R('v-sum').textContent = t + ' × ' + inr(p) + ' ='; R('v-cut').textContent = inr(gross - them); R('f-p').textContent = inr(p); R('f-c').textContent = c + '%'; R('f-l').textContent = inr(p * c / 100); R('f-g').textContent = inr(p * .05); R('f-t').textContent = inr(p * 1.05);
+    R('v-sum').textContent = t + ' × ' + inr(p) + ' ='; R('v-tot').textContent = inr(gross); R('v-pc').textContent = c + '%'; R('v-cut').textContent = '− ' + inr(gross - them); R('f-p').textContent = inr(p); R('f-c').textContent = c + '%'; R('f-l').textContent = inr(p * c / 100); R('f-g').textContent = inr(p * .05); R('f-t').textContent = inr(p * 1.05);
     if (bump && !still) { const g = R('gain'); g.classList.remove('bump'); void g.offsetWidth; g.classList.add('bump'); }
   };
   ['r-t', 'r-p', 'r-e', 'r-c'].forEach(id => R(id).addEventListener('input', () => calc(true))); calc();
