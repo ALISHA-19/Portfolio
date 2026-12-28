@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alisha Chaudhari for Pronto</title>
+<meta name="description" content="Come for a ride. A short pitch on what I would do at Pronto.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Alisha Chaudhari for Pronto">
+<meta property="og:description" content="Come for a ride. A short pitch on what I would do at Pronto.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="open" id="open" aria-label="Intro">
+  <p class="beat"><span id="cnt">1</span> homes need help.</p>
+  <p class="beat">Someone has to <em>show up.</em></p>
+  <p class="beat">What changes <em>when I join?</em></p>
+  <button type="button" id="skip">Skip</button>
+</div>
+<header class="top"><a class="me" href="#hi">Alisha Chaudhari</a><nav class="tabs" id="tabs" aria-label="Sections"><a href="#ride">What I’d do</a><a href="#journey">Journeys</a><a href="#try">Tools</a><a href="#results">Results</a><a href="#days">90 days</a><a href="#hello">Contact</a></nav></header>
+<main>
+<section class="trip" id="hi" aria-label="A ride through what I would do">
+  <i id="ride"></i>
+  <div class="stage" id="stage">
+    <div class="sun"></div>
+    <div class="caps" id="caps" aria-live="polite">
+      <div class="cap first on">
+        <h1>Hi Pronto, I’m <em>Alisha.</em></h1>
+        <p>I’ve spent 4+ years in product operations and growth, at Tech Mahindra, WNS, S&amp;P Global and DivineAPI. I’d love to help build Pronto.</p>
+        <nav class="chips" aria-label="What I want to tell you"><a href="#ride">What I’d do</a><a href="#journey">Both journeys</a><a href="#try">Two tools</a><a href="#results">What I’ve done</a><a href="#days">My first 90 days</a></nav>
+      </div>
+    </div>
+    <div class="world" id="world"></div>
+    <div class="city" id="city" aria-hidden="true"></div>
+    <div class="stops" id="stops" role="group" aria-label="Stops on the ride"></div>
+    <p class="hint" id="hint">Imagined street. Scroll to ride.</p>
+  </div>
+</section>
+
+<section class="journey" id="journey">
+  <div class="jh"><h2 class="pop">One booking, <em>two people.</em></h2><p class="smp">Sample numbers</p><button type="button" id="jplay">Play</button></div>
+  <div class="scene" id="scene" role="img" aria-label="A street. The customer is at home and the Pro is at the hub. They meet at the door, then both start again."></div>
+  <ol class="board" id="board" aria-label="Every step and how we would measure it"></ol>
+  <div class="says" id="says" aria-live="polite"></div>
+  <p class="fine">Sample percentages, and my guess from the outside. I’d check both with real homes and Pros first.</p>
+</section>
+
+<section class="try" id="try">
+  <div class="scr">
+  <h2 class="pop">Two tools <em>I’d bring you.</em></h2>
+  <article class="offer" id="t0">
+    <header><p class="tag"><b>Tool 1</b> Area check</p><h3>Don’t invite guests <em>if there’s no cook.</em></h3><p class="ll">Checks one area in its busiest hour.</p></header>
+    <div class="pre" id="pre0" role="group" aria-label="Try a situation"><button type="button" aria-pressed="true">Too few Pros</button><button type="button" aria-pressed="false">Too few homes</button><button type="button" aria-pressed="false">Bad jobs</button></div>
+    <div class="vis" id="v0"><div id="grid" role="img" aria-label="Each house is one home asking. Lit homes got help."></div><p class="leg" id="lg"></p></div>
+    <div class="res"><p class="call" id="ph" aria-live="polite"></p><p class="sub" id="pd"></p><p class="how" id="hw0"></p><div class="act"><button type="button" class="doit" id="do0"></button><p class="won" id="won0" aria-live="polite"></p></div></div>
+    <div class="ms" id="ms0" role="group" aria-label="What we’d track"></div>
+    <div class="ctl"><p class="n">Change the sample numbers</p><div class="knobs" id="pk"></div><div class="eq" id="eq0"></div><p class="asm">Assumes one job per Pro an hour, ₹60 left per job after paying the Pro, and ₹50 for each idle Pro.</p></div>
+  </article>
+  <p class="split"><a href="#tool2">Next: Tool 2 <span aria-hidden="true">↓</span></a></p>
+  </div>
+  <div class="scr two" id="tool2">
+  <article class="offer" id="t1">
+    <header><p class="tag"><b>Tool 2</b> Growth check</p><h3>Fix the leak <em>before you open the tap.</em></h3><p class="ll">Shows where ₹1 lakh earns more.</p></header>
+    <div class="pre" id="pre1" role="group" aria-label="Try a situation"><button type="button" aria-pressed="true">Leaky</button><button type="button" aria-pressed="false">Loyal but small</button><button type="button" aria-pressed="false">One-timers</button></div>
+    <div class="vis" id="v1"><canvas id="pail" role="img" aria-label="A bucket. New homes pour in, lost homes leak out."></canvas></div>
+    <div class="res"><p class="call" id="bl" aria-live="polite"></p><p class="sub" id="bd"></p><p class="how" id="hw1"></p><div class="act"><button type="button" class="doit" id="do1"></button><p class="won" id="won1" aria-live="polite"></p></div></div>
+    <div class="ms" id="ms1" role="group" aria-label="What we’d track"></div>
+    <div class="ctl"><p class="n">Change the sample numbers</p><div class="knobs" id="sk"></div><div class="race" id="race"></div><div class="eq" id="eq1"></div><p class="asm">Assumes 3 jobs a month from regulars, 1 in 10 leavers won back and ₹60 left per job, over 3 months.</p></div>
+  </article>
+  <p class="fine">All numbers and targets are samples. I’d swap in yours, and build on what you already track.</p>
+  </div>
+</section>
+
+<section class="results" id="results">
+  <h2 class="pop">What I’ve <em>done before</em></h2>
+  <ul id="rl"></ul>
+</section>
+
+<section class="days" id="days">
+  <h2 class="pop">My first <em>90 days</em></h2>
+  <ol id="dl"></ol>
+  <p class="sub">I’ve never run a hub. So that’s where I’d start.</p>
+</section>
+
+<section class="bye" id="hello">
+  <canvas id="bub" aria-hidden="true"></canvas>
+  <div><h2 class="pop">Shall we take <em>the next street?</em></h2>
+  <a class="cta" href="mailto:alishachaudhari11@gmail.com?subject=Pronto%3A%20let%E2%80%99s%20talk">Email me</a>
+  <p class="ln"><a href="https://linkedin.com/in/alisha-chaudhari-pm" target="_blank" rel="noopener">LinkedIn</a><a href="https://alisha11.netlify.app/" target="_blank" rel="noopener">Portfolio</a><a href="https://github.com/ALISHA-19" target="_blank" rel="noopener">GitHub</a><a href="Alisha_Chaudhari_CV_Pronto.pdf" target="_blank" rel="noopener">CV</a></p>
+  <p class="ml">alishachaudhari11@gmail.com</p></div>
+</section>
+</main>
+<footer>An independent application, not affiliated with Pronto. The street and its problems are imagined, not claims about Pronto.</footer>
+<script src="app.js"></script>
+</body>
+</html>
