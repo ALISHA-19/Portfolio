@@ -233,8 +233,9 @@ const tell = (m, l) => `<div><p class="n">${l ? 'Pro' : 'Customer'}: ${step === 
 /* the tool name sticker lands when its box comes into view */
 if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.querySelector('.tag').classList.add('go'); o.unobserve(e.target); } }), { threshold: .15 }); document.querySelectorAll('.offer').forEach(e => o.observe(e)); }
 /* turning the phone or changing the window width keeps you at the same place */
-{ const parts = [...document.querySelectorAll('main > section, .offer')], line = 90; let w = innerWidth, at = null;
+{ const parts = [...document.querySelectorAll('main > section, .offer')], line = 90; let w = innerWidth, at = null, tm;
   const note = () => { if (innerWidth !== w) return; const e = parts.filter(x => { const b = x.getBoundingClientRect(); return b.top <= line && b.bottom > line; }).pop(); if (e) { const b = e.getBoundingClientRect(); at = [e, (line - b.top) / b.height]; } };
-  addEventListener('scroll', note, { passive: true }); note();
-  addEventListener('resize', () => { if (innerWidth === w) return; requestAnimationFrame(() => requestAnimationFrame(() => { if (at && scrollY > 40) { const b = at[0].getBoundingClientRect(); scrollTo({ top: scrollY + b.top + at[1] * b.height - line, behavior: 'instant' }); } w = innerWidth; })); }); }
+  /* remember the place only once scrolling has settled, never in the middle of a turn */
+  addEventListener('scroll', () => { clearTimeout(tm); tm = setTimeout(note, 150); }, { passive: true }); note();
+  addEventListener('resize', () => { if (innerWidth === w) return; clearTimeout(tm); requestAnimationFrame(() => requestAnimationFrame(() => { if (at && scrollY > 40) { const b = at[0].getBoundingClientRect(); scrollTo({ top: scrollY + b.top + at[1] * b.height - line, behavior: 'instant' }); } w = innerWidth; })); }); }
 window.ready = true;
