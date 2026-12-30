@@ -295,6 +295,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .detail .add:hover { background: var(--violet-2); transform: translateY(-2px); }
 .detail .add:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .detail .add.on { background: var(--lime); color: var(--ink); }
+.detail .add:disabled { background: #E9E6F0; color: #5E5A6B; cursor: default; transform: none; }
 .week { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 16px; font-size: 14.5px; color: var(--muted); }
 .week b { color: var(--ink); }
 .week .reset { all: unset; cursor: pointer; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--line); }
@@ -351,7 +352,7 @@ footer { background: var(--ink); color: #8E89A0; font-size: 13.5px; padding-bloc
 @keyframes fall { to { transform: translate3d(var(--dx), var(--fh), 0) rotate(540deg); } }
 
 @media (max-width: 1000px) {
-  .hero-grid, .why-grid, .calc, .loop, .gridwrap, .close-grid { grid-template-columns: 1fr; }
+  .hero-grid, .why-grid, .calc, .loop, .gridwrap, .close-grid { grid-template-columns: minmax(0,1fr); }
   .board { height: 460px; max-width: 560px; }
   .offer, .cols, .days { grid-template-columns: 1fr; }
   .tl { grid-template-columns: 1fr; gap: 16px; }
@@ -378,7 +379,8 @@ footer { background: var(--ink); color: #8E89A0; font-size: 13.5px; padding-bloc
   .fc.map { width: 76%; } .fc.live { width: 60%; top: 150px; } .fc.quiet { width: 62%; bottom: 80px; } .fc.brand { width: 58%; }
   .sunball { width: 80px; height: 80px; right: 4%; }
   .record { padding-bottom: 80px; }
-  .stats { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .stat { padding: 20px 16px; } .stat b { font-size: clamp(28px, 9.4vw, 38px); }
   .playhead .k { font-size: 46px; }
   .panel { padding: 20px; }
   .vs { grid-template-columns: 1fr; }
@@ -518,10 +520,10 @@ footer { background: var(--ink); color: #8E89A0; font-size: 13.5px; padding-bloc
     <div class="stage reveal"><div class="panel">
       <div class="calc">
         <div class="ctl">
-          <label><span>Tickets per event <output id="o-t">30</output></span><input id="r-t" type="range" min="10" max="120" step="5" value="30"></label>
-          <label><span>Ticket price <output id="o-p">₹1,200</output></span><input id="r-p" type="range" min="200" max="3000" step="100" value="1200"></label>
-          <label><span>Events a month <output id="o-e">2</output></span><input id="r-e" type="range" min="1" max="8" step="1" value="2"></label>
-          <label><span>Commission elsewhere <output id="o-c">10%</output></span><input id="r-c" type="range" min="2" max="20" step="1" value="10"></label>
+          <label for="r-t"><span>Tickets per event <output id="o-t">30</output></span><input id="r-t" type="range" min="10" max="120" step="5" value="30"></label>
+          <label for="r-p"><span>Ticket price <output id="o-p">₹1,200</output></span><input id="r-p" type="range" min="200" max="3000" step="100" value="1200"></label>
+          <label for="r-e"><span>Events a month <output id="o-e">2</output></span><input id="r-e" type="range" min="1" max="8" step="1" value="2"></label>
+          <label for="r-c"><span>Commission elsewhere <output id="o-c">10%</output></span><input id="r-c" type="range" min="2" max="20" step="1" value="10"></label>
         </div>
         <div class="vs" aria-live="polite">
           <div class="them"><span class="t">Elsewhere, per event</span><b id="v-them">₹32,400</b><small>after commission</small></div>
@@ -627,7 +629,6 @@ footer { background: var(--ink); color: #8E89A0; font-size: 13.5px; padding-bloc
     <p class="lede">I’d love 20 minutes to walk you through these plays and the gap finder, and to hear what you’d change.</p>
     <div class="contact">
       <a class="btn" href="mailto:alishachaudhari11@gmail.com">alishachaudhari11@gmail.com</a>
-      <span class="chip">+91 7719849809</span>
       <a class="chip" href="https://www.linkedin.com/in/alisha-chaudhari-pm" target="_blank" rel="noopener">LinkedIn</a>
       <a class="chip" href="https://alisha11.netlify.app/" target="_blank" rel="noopener">Portfolio</a>
     </div>
@@ -702,6 +703,7 @@ footer { background: var(--ink); color: #8E89A0; font-size: 13.5px; padding-bloc
     const t = +R('r-t').value, p = +R('r-p').value, e = +R('r-e').value, c = +R('r-c').value;
     [['r-t'], ['r-p'], ['r-e'], ['r-c']].forEach(([id]) => { const el = R(id); el.style.setProperty('--f', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); });
     R('o-t').textContent = t; R('o-p').textContent = inr(p); R('o-e').textContent = e; R('o-c').textContent = c + '%';
+    R('r-t').setAttribute('aria-valuetext', t + ' tickets'); R('r-p').setAttribute('aria-valuetext', inr(p)); R('r-e').setAttribute('aria-valuetext', e + (e === 1 ? ' event' : ' events')); R('r-c').setAttribute('aria-valuetext', c + '%');
     const gross = t * p, them = gross * (1 - c / 100);
     R('v-them').textContent = inr(them); R('v-us').textContent = inr(gross);
     R('v-gain').textContent = inr((gross - them) * e * 12) + ' more a year';
@@ -729,7 +731,7 @@ footer { background: var(--ink); color: #8E89A0; font-size: 13.5px; padding-bloc
   const DATA = {};
   Object.entries(CITY).forEach(([c, hoods]) => { DATA[c] = hoods.map(() => CATS.map(() => { const hosts = Math.floor(rnd() * 9), demand = Math.floor(10 + rnd() * 70); return { hosts, demand }; })); });
   const gapOf = d => d.demand / 10 - d.hosts; /* demand per 10 searches vs live hosts */
-  const tone = g => g >= 4 ? ['#FF7A59', '#111014', 'Big gap'] : g >= 1.5 ? ['#FFD9CC', '#111014', 'Some gap'] : g >= -2 ? ['#EEE8FF', '#111014', 'Covered'] : ['#6D3BFC', '#FFFFFF', 'Strong supply'];
+  const tone = ({ hosts, demand }) => { const g = gapOf({ hosts, demand }); return g >= 4 ? ['#FF7A59', '#111014', 'Big gap'] : g >= 1.5 || !hosts ? ['#FFD9CC', '#111014', 'Some gap'] : g >= -2 ? ['#EEE8FF', '#111014', 'Covered'] : ['#6D3BFC', '#FFFFFF', 'Strong supply']; };
   let city = 'Bengaluru', sel = null; const picked = new Map();
   const tabs = R('tabs'), heat = R('heat'), det = R('detail'), demo = R('demo');
   tabs.innerHTML = Object.keys(CITY).map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
@@ -738,23 +740,23 @@ footer { background: var(--ink); color: #8E89A0; font-size: 13.5px; padding-bloc
     tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === city));
     let k = 0;
     heat.innerHTML = '<span></span>' + CATS.map((c, j) => `<span class="ch"><span class="lg">${c}</span><span class="sh">${SHORT[j]}</span></span>`).join('') + CITY[city].map((h, i) => `<span class="rh">${h}</span>` + CATS.map((c, j) => {
-      const d = DATA[city][i][j], [bg, fg, lab] = tone(gapOf(d)), key = `${city}|${i}|${j}`, on = sel && sel[0] === i && sel[1] === j;
+      const d = DATA[city][i][j], [bg, fg, lab] = tone(d), key = `${city}|${i}|${j}`, on = sel && sel[0] === i && sel[1] === j;
       return `<button type="button" class="cell${picked.has(key) ? ' picked' : ''}" style="--bg:${bg};--fg:${fg};--i:${k++}" data-i="${i}" data-j="${j}" aria-pressed="${on}" aria-label="${h}, ${c}: ${d.hosts} live hosts, ${lab}">${d.hosts}</button>`;
     }).join('')).join('');
   };
   const drawDetail = () => {
     if (!sel) { det.innerHTML = '<span class="tag">Pick a cell</span><h3>Tap any neighbourhood and category</h3><p style="color:var(--muted);font-size:15px">Each number is live hosts. Orange means people want it and few hosts run it.</p>'; return; }
-    const [i, j] = sel, d = DATA[city][i][j], g = gapOf(d), [, , lab] = tone(g), hood = CITY[city][i], cat = CATS[j], key = `${city}|${i}|${j}`;
-    const target = Math.max(1, Math.round(Math.max(g, 0) / 2) || 1);
+    const [i, j] = sel, d = DATA[city][i][j], g = gapOf(d), [, , lab] = tone(d), hood = CITY[city][i], cat = CATS[j], key = `${city}|${i}|${j}`;
+    const hasGap = lab.endsWith('gap'), target = hasGap ? Math.max(1, Math.round(g / 2)) : 0; /* nothing to sign where supply already covers demand */
     det.innerHTML = `<span class="tag">${lab}</span><h3>${cat} in ${hood}</h3>
       <div class="nums"><div><b>${d.hosts}</b><span>live hosts</span></div><div><b>${d.demand}</b><span>searches a week</span></div><div><b>${target}</b><span>hosts to sign</span></div></div>
       <ol>${MOVES[cat].map(m => `<li>${m}</li>`).join('')}</ol>
-      <button type="button" class="add${picked.has(key) ? ' on' : ''}" id="add">${picked.has(key) ? '✓ In this week’s targets' : '+ Add to this week’s targets'}</button>`;
+      <button type="button" class="add${picked.has(key) ? ' on' : ''}" id="add"${hasGap ? '' : ' disabled'}>${!hasGap ? 'No gap to chase here' : picked.has(key) ? '✓ In this week’s targets' : '+ Add to this week’s targets'}</button>`;
     R('add').addEventListener('click', () => { picked.has(key) ? picked.delete(key) : picked.set(key, target); drawGrid(); drawDetail(); drawWeek(); R('add').focus(); });
   };
   const drawWeek = () => {
     const n = picked.size, hosts = [...picked.values()].reduce((a, b) => a + b, 0);
-    R('week').innerHTML = n ? `This week: <b>${n}</b> gap${n > 1 ? 's' : ''} to chase · <b>${hosts}</b> host${hosts > 1 ? 's' : ''} to sign · tracked in the CRM, shared every Monday` : 'No targets yet. Add a gap to build this week’s outreach plan.';
+    R('week').innerHTML = n ? `This week: <b>${n}</b> gap${n > 1 ? 's' : ''} to chase · <b>${hosts}</b> host${hosts > 1 ? 's' : ''} to sign · a sample list, not saved or sent` : 'No targets yet. Add a gap to build this week’s outreach plan.';
   };
   heat.addEventListener('click', e => { const b = e.target.closest('.cell'); if (!b) return; sel = [+b.dataset.i, +b.dataset.j]; drawGrid(); drawDetail(); heat.querySelector(`.cell[data-i="${sel[0]}"][data-j="${sel[1]}"]`).focus(); });
   const intro = () => { if (still) return; demo.classList.remove('intro'); void demo.offsetWidth; demo.classList.add('intro'); setTimeout(() => demo.classList.remove('intro'), 1400); };
