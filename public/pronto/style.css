@@ -192,3 +192,19 @@ footer{background:#fff1e6}
 @media(min-width:1101px) and (max-height:700px){#t1 .ctl .knobs input{height:14px}#t1 .ctl .knobs label{line-height:1.18}}
 @media(min-width:1101px) and (max-height:800px){#t1 input::-webkit-slider-thumb{width:14px;height:14px;margin-top:-5px;border-width:2.5px}#t1 input::-moz-range-thumb{width:10px;height:10px;border-width:2.5px}}
 @media(min-width:1101px) and (max-height:700px){#t1 .ctl .knobs input{height:15px}}
+
+/* read aloud and copied, but not seen */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skipto{position:fixed;z-index:30;left:12px;top:-60px;padding:10px 18px;border-radius:24px;background:var(--ink);color:#fff;font-weight:600}.skipto:focus{top:6px}main:focus{outline:none}
+.doit[aria-disabled=true]{cursor:progress}
+/* sliders: 24px to touch, in the same space */
+@media(min-width:1101px) and (max-height:800px){#t0 .ctl .knobs input{height:24px;margin:-2px 0}#t1 .ctl .knobs input{height:24px;margin:-4.5px 0}}
+@media(min-width:1101px) and (max-height:700px){#t0 .ctl .knobs input{margin:-3.5px 0}}
+/* short screens, like a phone held sideways: the speech bubble would cover the words */
+@media(max-height:560px){.bub{display:none}}
+/* no app.js: a plain page with the words, results, plan and links */
+.nojs{display:none}html:not(.js) .open,html:not(.js) .hint,html:not(.js) .chips,html:not(.js) .journey,html:not(.js) .try,html:not(.js) .tabs a[href="#ride"],html:not(.js) .tabs a[href="#journey"],html:not(.js) .tabs a[href="#try"]{display:none}html:not(.js) .nojs{display:block;padding:24px var(--pad) 0;color:var(--mid)}html:not(.js) .trip,html:not(.js) .stage{height:auto;position:static}html:not(.js) .caps,html:not(.js) .cap{position:static}html:not(.js) .stage{padding:48px 0 56px}html:not(.js) .caps{margin-left:var(--pad)}
+@media print{*{animation:none!important;transition:none!important}.open,.skipto,.top,.hint,.stops,.world,.city,.sun,.chips,#bub,.split,#jplay,.pre,.doit,.knobs input{display:none!important}body{overflow:visible;background:#fff}.trip,.stage,.scr{height:auto!important;min-height:0!important}.stage,.caps,.cap,.scene{position:static!important;width:auto;overflow:visible}.stage{padding:0 var(--pad);background:none!important}.stage::before{display:none}.cap{opacity:1;visibility:visible;transform:none;margin-bottom:20px;break-inside:avoid}.pop .w,.tag,#dl li{opacity:1!important}main>section{min-height:0!important;padding-top:20px!important;padding-bottom:20px!important}.offer,.scene,#rl li,#dl li,.board li{break-inside:avoid}.offer{box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+html:not(.js) .sun{display:none}html:not(.js) #dl li{opacity:1}
+@media print{#v1{display:none}}
+.bye .ln{display:flex;justify-content:center;gap:8px 36px;width:auto}.bye .ln a{width:auto}

@@ -14,6 +14,12 @@
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="Come for a ride. A short pitch on what I would do at Pronto.">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<script>
+/* the intro and the tools need app.js. If it is blocked, fails or hangs, show the plain page instead */
+{ const h = document.documentElement, plain = () => { if (!window.ready) h.classList.remove('js'); }; h.classList.add('js'); addEventListener('error', plain, true); setTimeout(plain, 6000); }
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,8 +28,10 @@
   <p class="beat">What changes <em>when I join?</em></p>
   <button type="button" id="skip">Skip</button>
 </div>
+<a class="skipto" href="#main">Skip to content</a>
 <header class="top"><a class="me" href="#hi">Alisha Chaudhari</a><nav class="tabs" id="tabs" aria-label="Sections"><a href="#ride">What I’d do</a><a href="#journey">Journeys</a><a href="#try">Tools</a><a href="#results">Results</a><a href="#days">90 days</a><a href="#hello">Contact</a></nav></header>
-<main>
+<main id="main" tabindex="-1">
+<p class="nojs">The ride and the two tools need JavaScript. My CV and contact links are below.</p>
 <section class="trip" id="hi" aria-label="A ride through what I would do">
   <i id="ride"></i>
   <div class="stage" id="stage">
@@ -43,21 +51,22 @@
 </section>
 
 <section class="journey" id="journey">
-  <div class="jh"><h2 class="pop">One booking, <em>two people.</em></h2><p class="smp">Sample numbers</p><button type="button" id="jplay">Play</button></div>
+  <div class="jh"><h2 class="pop">One booking, <em>two people.</em></h2><p class="smp">My guesses</p><button type="button" id="jplay">Play</button></div>
   <div class="scene" id="scene" role="img" aria-label="A street. The customer is at home and the Pro is at the hub. They meet at the door, then both start again."></div>
   <ol class="board" id="board" aria-label="Every step and how we would measure it"></ol>
   <div class="says" id="says" aria-live="polite"></div>
-  <p class="fine">Sample percentages, and my guess from the outside. I’d check both with real homes and Pros first.</p>
+  <p class="fine">These numbers are my guesses. I’d check them with real homes and Pros first.</p>
 </section>
 
 <section class="try" id="try">
   <div class="scr">
   <h2 class="pop">Two tools <em>I’d bring you.</em></h2>
   <article class="offer" id="t0">
+    <p class="sr" id="say0" role="status"></p>
     <header><p class="tag"><b>Tool 1</b> Area check</p><h3>Don’t invite guests <em>if there’s no cook.</em></h3><p class="ll">Do we have enough Pros at rush hour?</p></header>
     <div class="pre" id="pre0" role="group" aria-label="Try a situation"><button type="button" aria-pressed="true">Too few Pros</button><button type="button" aria-pressed="false">Too few homes</button><button type="button" aria-pressed="false">Unfinished jobs</button></div>
     <div class="vis" id="v0"><div id="grid" role="img" aria-label="Each house is one home asking. Lit homes got help."></div><p class="leg" id="lg"></p></div>
-    <div class="res"><p class="call" id="ph" aria-live="polite"></p><p class="sub" id="pd"></p><p class="how" id="hw0"></p><div class="act"><button type="button" class="doit" id="do0"></button><p class="cost" id="ct0"></p><p class="won" id="won0" aria-live="polite"></p></div></div>
+    <div class="res"><p class="call" id="ph"></p><p class="sub" id="pd"></p><p class="how" id="hw0"></p><div class="act"><button type="button" class="doit" id="do0"></button><p class="cost" id="ct0"></p><p class="won" id="won0" tabindex="-1"></p></div></div>
     <div class="ms" id="ms0" role="group" aria-label="What we’d track"></div>
     <div class="ctl"><p class="n">Slide to try your own numbers</p><div class="knobs" id="pk"></div><div class="cash" id="eq0"></div><p class="asm" id="as0"></p></div>
   </article>
@@ -65,10 +74,11 @@
   </div>
   <div class="scr two" id="tool2">
   <article class="offer" id="t1">
+    <p class="sr" id="say1" role="status"></p>
     <header><p class="tag"><b>Tool 2</b> Growth check</p><h3>Fix the leak <em>before you open the tap.</em></h3><p class="ll">Keep old customers, or win new ones?</p></header>
     <div class="pre" id="pre1" role="group" aria-label="Try a situation"><button type="button" aria-pressed="true">Many leave</button><button type="button" aria-pressed="false">Few but loyal</button><button type="button" aria-pressed="false">Book only once</button></div>
     <div class="vis" id="v1"><canvas id="pail" role="img" aria-label="A bucket. New customers pour in, lost customers leak out."></canvas></div>
-    <div class="res"><p class="call" id="bl" aria-live="polite"></p><p class="sub" id="bd"></p><p class="how" id="hw1"></p><div class="act"><button type="button" class="doit" id="do1"></button><p class="won" id="won1" aria-live="polite"></p></div></div>
+    <div class="res"><p class="call" id="bl"></p><p class="sub" id="bd"></p><p class="how" id="hw1"></p><div class="act"><button type="button" class="doit" id="do1"></button><p class="won" id="won1" tabindex="-1"></p></div></div>
     <div class="ms" id="ms1" role="group" aria-label="What we’d track"></div>
     <div class="ctl"><p class="n">Slide to try your own numbers</p><div class="knobs" id="sk"></div></div>
     <div class="duel"><p class="n">Pronto has ₹1 lakh. What happens in 3 months?</p><div class="race" id="race"></div><p class="asm" id="as1"></p></div>
@@ -79,12 +89,23 @@
 
 <section class="results" id="results">
   <h2 class="pop">What I’ve <em>done before</em></h2>
-  <ul id="rl"></ul>
+  <ul id="rl">
+    <li><b data-n="12" data-sign="+">+12%</b><p>conversion</p><small>Ran the test plan and split users into groups.</small><small>WNS</small></li>
+    <li><b data-n="25" data-sign="+">+25%</b><p>user engagement</p><small>Turned strategy into a better funnel.</small><small>S&amp;P Global</small></li>
+    <li><b data-n="30" data-sign="−">−30%</b><p>time to market</p><small>Ran a 30+ item pipeline and cleared blockers early.</small><small>S&amp;P Global</small></li>
+    <li><b data-n="25" data-sign="−">−25%</b><p>repeat inquiries</p><small>Redesigned the work behind repeat questions.</small><small>Tech Mahindra</small></li>
+    <li><b>4<span class="sr"> to </span><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 9h19M14 2l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>1</b><p>markets on one system</p><small>Got four regions to agree on one standard.</small><small>S&amp;P Global</small></li>
+    <li><b>0<span class="sr"> to </span><svg viewBox="0 0 24 18" aria-hidden="true"><path d="M2 9h19M14 2l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>1</b><p>GenAI product, launched</p><small>Set the roadmap and led the team. Two-month consulting role.</small><small>DivineAPI</small></li>
+  </ul>
 </section>
 
 <section class="days" id="days">
   <h2 class="pop">My first <em>90 days</em></h2>
-  <ol id="dl"></ol>
+  <ol id="dl">
+    <li><small>Month 1</small><b>Listen</b><p>10 shifts with Pros. 30 calls with homes. One ranked list of what hurts most.</p></li>
+    <li><small>Month 2</small><b>Test</b><p>Two tests for homes, one for Pros. Each has one number to beat.</p></li>
+    <li><small>Month 3</small><b>Repeat</b><p>Goal: more homes coming back in one area, and a playbook to copy it.</p></li>
+  </ol>
   <p class="sub">I’ve never run a hub. So that’s where I’d start.</p>
 </section>
 
