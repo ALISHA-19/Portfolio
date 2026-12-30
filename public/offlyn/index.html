@@ -230,6 +230,7 @@ a { color: inherit; }
 .detail .add { justify-self: start; background: var(--v); color: #fff; font-weight: 800; font-size: 14px; padding: 12px 18px; border-radius: 999px; transition: background .2s, transform .2s; }
 .detail .add:hover { transform: translateY(-2px); background: #7F55FF; }
 .detail .add.on { background: var(--lime); color: var(--ink); }
+.detail .add:disabled { background: #2A2536; color: #C4BFD3; cursor: default; transform: none; }
 .week { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.08); padding-top: 16px; font-size: 14.5px; color: var(--mute); }
 .week b { color: var(--lime); }
 .week .reset { padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18); }
@@ -367,6 +368,16 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   html { scroll-behavior: auto; }
 }
 </style>
+<noscript><style>
+  .open, .flash, .cov, .sw-wrap, .city-box, #demo, #again, .headline .swap { display: none !important; }
+  body.lock { overflow: visible !important; overflow-x: hidden !important; }
+  .stage { min-height: 0 !important; }
+  .teamline { max-height: none !important; opacity: 1 !important; transform: none !important; }
+  .rv, .pl h3, .pl-with, .ask, .give li, .give li::before, .mx { opacity: 1 !important; transform: none !important; }
+  .pr { opacity: 1 !important; transform: rotate(-2deg) !important; }
+  .mx path { stroke-dashoffset: 0 !important; }
+  .ctl { display: none !important; }
+</style></noscript>
 </head>
 <body class="lock">
 
@@ -384,13 +395,13 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 
 <div class="flash" id="flash" aria-hidden="true"></div>
 
-<header class="top"><div><b>Alisha Chaudhari</b><span> · Growth Manager, Hosts @ Offlyn</span></div><a href="full/">Director’s cut →</a></header>
+<header class="top"><div><b>Alisha Chaudhari</b><span> · A pitch for Offlyn</span></div><a href="full/">Director’s cut →</a></header>
 
 <!-- STAGE -->
 <main>
 <section class="stage" id="stage" aria-label="Before and after">
   <div class="stage-h">
-    <div><h1 class="headline">Offlyn, <span class="swap it" id="swap">without me.</span></h1><p class="teamline">Not a solo act. I’m the bridge between hosts and the team.</p></div>
+    <div><h1 class="headline">Offlyn, <span class="swap it" id="swap">without me.</span><noscript><span class="it">with me.</span></noscript></h1><p class="teamline">Not a solo act. I’m the bridge between hosts and the team.</p></div>
     <div class="sw-wrap">
       <span class="sw-lbl l">Before</span>
       <button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Alisha joins Offlyn"></button>
@@ -467,6 +478,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 <section class="sec tools" id="tools" aria-label="Two tools I would bring">
   <p class="kick rv">Don’t just read it. Try it.</p>
   <h2 class="sec-h rv" style="--d:.08s">Two tools I’d bring <span class="it">on day one.</span></h2>
+  <noscript><p style="margin:0 0 24px;color:#C4BFD3">These tools need JavaScript. Here is one worked example from the calculator.</p></noscript>
 
   <article class="tool rv" id="demo">
     <div class="tool-h"><span class="tool-k" style="--c:#9B7BFF">01 · Find</span><h3>Host supply gap finder</h3><p>Where do people want events, but few hosts run them? Pick a city, tap a cell, and add the gaps you’d chase this week.</p></div>
@@ -479,17 +491,17 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
       <div class="detail" id="detail" aria-live="polite"></div>
     </div>
     <div class="week"><span id="week"></span><button class="reset" id="reset" type="button">Reset</button></div>
-    <p class="t-note">Sample numbers, made up to show how it works. With real data, demand would come from searches and waitlists, and supply from live hosts. The weekly list goes to the team every Monday.</p>
+    <p class="t-note">Sample numbers, made up to show how it works. With real data, demand would come from searches and waitlists, and supply from live hosts. The weekly list would go to the team every Monday.</p>
   </article>
 
   <article class="tool rv" style="--d:.05s">
     <div class="tool-h"><span class="tool-k" style="--c:#FF7A59">02 · Sign</span><h3>The 0% switch calculator</h3><p>What I’d open on a call with a host from another platform: their own numbers, in rupees.</p></div>
     <div class="calc">
       <div class="ctl">
-        <label><span>Tickets per event <output id="o-t">30</output></span><input id="r-t" type="range" min="10" max="120" step="5" value="30"></label>
-        <label><span>Ticket price <output id="o-p">₹1,200</output></span><input id="r-p" type="range" min="200" max="3000" step="100" value="1200"></label>
-        <label><span>Events a month <output id="o-e">2</output></span><input id="r-e" type="range" min="1" max="8" step="1" value="2"></label>
-        <label><span>Commission elsewhere <output id="o-c">10%</output></span><input id="r-c" type="range" min="2" max="20" step="1" value="10"></label>
+        <label for="r-t"><span>Tickets per event <output id="o-t">30</output></span><input id="r-t" type="range" min="10" max="120" step="5" value="30"></label>
+        <label for="r-p"><span>Ticket price <output id="o-p">₹1,200</output></span><input id="r-p" type="range" min="200" max="3000" step="100" value="1200"></label>
+        <label for="r-e"><span>Events a month <output id="o-e">2</output></span><input id="r-e" type="range" min="1" max="8" step="1" value="2"></label>
+        <label for="r-c"><span>Commission elsewhere <output id="o-c">10%</output></span><input id="r-c" type="range" min="2" max="20" step="1" value="10"></label>
       </div>
       <div class="vs" aria-live="polite">
         <div class="them"><span class="t">Elsewhere, per event</span><span class="bill"><span>Total sales</span><span id="v-tot">₹36,000</span></span><span class="bill cut"><span><span id="v-pc">10%</span> commission</span><span id="v-cut">− ₹3,600</span></span><b id="v-them">₹32,400</b><small>is what you’re left with</small></div>
@@ -538,7 +550,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   </div>
 </section>
 </main>
-<footer class="foot">alishachaudhari11@gmail.com · +91 7719849809<br>A personal pitch, not affiliated with Offlyn. Offlyn figures are from offlyn.life (Dec 2026). “Before” shows what any host platform risks without a dedicated host-growth owner; meters are illustrative.</footer>
+<footer class="foot">alishachaudhari11@gmail.com<br>A personal pitch, not affiliated with Offlyn. Offlyn figures are from offlyn.life (Dec 2026). “Before” shows what any host platform risks without a dedicated host-growth owner; meters are illustrative.</footer>
 
 <script>
 {
@@ -630,7 +642,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 
   /* ── the switch ── */
   const stage = $('#stage'), sw = $('#sw'), swap = $('#swap');
-  let on = false, touched = false, twist = null;
+  let on = false, touched = false, twist = null, autoAt = -1e9;
   const glitch = () => { if (still) return; swap.classList.remove('glitch'); void swap.offsetWidth; swap.classList.add('glitch'); };
   const set = (v, byUser) => {
     on = v; stage.classList.toggle('on', on); sw.setAttribute('aria-checked', on);
@@ -652,7 +664,11 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
       }
     }
   };
-  sw.addEventListener('click', () => set(!on, true));
+  /* a click meant to turn it on can land just after it flips itself: don't undo it */
+  sw.addEventListener('click', () => {
+    if (on && !touched && performance.now() - autoAt < 1200) { touched = true; stage.classList.add('touched'); return; }
+    set(!on, true);
+  });
 
   /* ── cold open ── */
   const open = $('#open'), beats = [...open.querySelectorAll('.beat')], tick = $('#tick');
@@ -663,7 +679,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
     if (open.classList.contains('gone')) return;
     timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(tickRaf);
     open.classList.add('gone'); body.classList.remove('lock');
-    if (!touched) timers.push(setTimeout(() => { if (!touched) set(true); }, still ? 0 : 1700));
+    if (!touched) timers.push(setTimeout(() => { if (!touched) { autoAt = performance.now(); set(true); } }, still ? 0 : 1700));
   };
   const playOpen = () => {
     timers.forEach(clearTimeout); timers = [];
@@ -723,7 +739,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   const DATA = {};
   Object.entries(CITY).forEach(([c, hoods]) => { DATA[c] = hoods.map(() => CATS.map(() => { const hosts = Math.floor(srnd() * 9), demand = Math.floor(10 + srnd() * 70); return { hosts, demand }; })); });
   const gapOf = d => d.demand / 10 - d.hosts;
-  const tone = g => g >= 4 ? ['#FF7A59', '#0B0A10', 'Big gap'] : g >= 1.5 ? ['#FFD9CC', '#0B0A10', 'Some gap'] : g >= -2 ? ['#EEE8FF', '#0B0A10', 'Covered'] : ['#6D3BFC', '#FFFFFF', 'Strong supply'];
+  const tone = ({ hosts, demand }) => { const g = gapOf({ hosts, demand }); return g >= 4 ? ['#FF7A59', '#0B0A10', 'Big gap'] : g >= 1.5 || !hosts ? ['#FFD9CC', '#0B0A10', 'Some gap'] : g >= -2 ? ['#EEE8FF', '#0B0A10', 'Covered'] : ['#6D3BFC', '#FFFFFF', 'Strong supply']; };
   let city = 'Bengaluru', sel = null; const picked = new Map();
   const tabs = R('tabs'), heat = R('heat'), det = R('detail'), demo = R('demo');
   tabs.innerHTML = Object.keys(CITY).map(c => `<button type="button" data-c="${c}">${c}</button>`).join('');
@@ -732,23 +748,23 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
     tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === city));
     let k = 0;
     heat.innerHTML = '<span></span>' + CATS.map((c, j) => `<span class="ch"><span class="lg">${c}</span><span class="sh">${SHORT[j]}</span></span>`).join('') + CITY[city].map((h, i) => `<span class="rh">${h}</span>` + CATS.map((c, j) => {
-      const d = DATA[city][i][j], [bg, fg, lab] = tone(gapOf(d)), key = `${city}|${i}|${j}`, isSel = sel && sel[0] === i && sel[1] === j;
+      const d = DATA[city][i][j], [bg, fg, lab] = tone(d), key = `${city}|${i}|${j}`, isSel = sel && sel[0] === i && sel[1] === j;
       return `<button type="button" class="cell${picked.has(key) ? ' picked' : ''}" style="--bg:${bg};--fg:${fg};--i:${k++}" data-i="${i}" data-j="${j}" aria-pressed="${isSel}" aria-label="${h}, ${c}: ${d.hosts} live hosts, ${lab}">${d.hosts}</button>`;
     }).join('')).join('');
   };
   const drawDetail = () => {
-    const [i, j] = sel, d = DATA[city][i][j], g = gapOf(d), [, , lab] = tone(g), hood = CITY[city][i], cat = CATS[j], key = `${city}|${i}|${j}`;
-    const target = Math.max(1, Math.round(Math.max(g, 0) / 2) || 1);
+    const [i, j] = sel, d = DATA[city][i][j], g = gapOf(d), [, , lab] = tone(d), hood = CITY[city][i], cat = CATS[j], key = `${city}|${i}|${j}`;
+    const hasGap = lab.endsWith('gap'), target = hasGap ? Math.max(1, Math.round(g / 2)) : 0; /* nothing to sign where supply already covers demand */
     det.innerHTML = `<span class="tag">${lab}</span><h3>${cat} in ${hood}</h3>
       <div class="nums"><div><b>${d.hosts}</b><span>live hosts</span></div><div><b>${d.demand}</b><span>searches a week</span></div><div><b>${target}</b><span>hosts to sign</span></div></div>
       <ol>${MOVES[cat].map(m => `<li>${m}</li>`).join('')}</ol>
-      <button type="button" class="add${picked.has(key) ? ' on' : ''}" id="add">${picked.has(key) ? '✓ In this week’s targets' : '+ Add to this week’s targets'}</button>`;
+      <button type="button" class="add${picked.has(key) ? ' on' : ''}" id="add"${hasGap ? '' : ' disabled'}>${!hasGap ? 'No gap to chase here' : picked.has(key) ? '✓ In this week’s targets' : '+ Add to this week’s targets'}</button>`;
     if (!still) { det.classList.remove('pop'); void det.offsetWidth; det.classList.add('pop'); }
     R('add').addEventListener('click', () => { picked.has(key) ? picked.delete(key) : picked.set(key, target); drawGrid(); drawDetail(); drawWeek(); R('add').focus(); });
   };
   const drawWeek = () => {
     const n = picked.size, hosts = [...picked.values()].reduce((a, b) => a + b, 0);
-    R('week').innerHTML = n ? `This week: <b>${n}</b> gap${n > 1 ? 's' : ''} to chase · <b>${hosts}</b> host${hosts > 1 ? 's' : ''} to sign · in the CRM, shared with the team every Monday` : 'No targets yet. Add a gap to build this week’s outreach plan.';
+    R('week').innerHTML = n ? `This week: <b>${n}</b> gap${n > 1 ? 's' : ''} to chase · <b>${hosts}</b> host${hosts > 1 ? 's' : ''} to sign · a sample list, not saved or sent` : 'No targets yet. Add a gap to build this week’s outreach plan.';
   };
   const intro = () => { if (still) return; demo.classList.remove('intro'); void demo.offsetWidth; demo.classList.add('intro'); setTimeout(() => demo.classList.remove('intro'), 1400); };
   heat.addEventListener('click', e => { const b = e.target.closest('.cell'); if (!b) return; sel = [+b.dataset.i, +b.dataset.j]; drawGrid(); drawDetail(); heat.querySelector(`.cell[data-i="${sel[0]}"][data-j="${sel[1]}"]`).focus(); });
@@ -763,6 +779,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
     const t = +R('r-t').value, p = +R('r-p').value, e = +R('r-e').value, c = +R('r-c').value;
     ['r-t', 'r-p', 'r-e', 'r-c'].forEach(id => { const el = R(id); el.style.setProperty('--f', ((el.value - el.min) / (el.max - el.min) * 100) + '%'); });
     R('o-t').textContent = t; R('o-p').textContent = inr(p); R('o-e').textContent = e; R('o-c').textContent = c + '%';
+    R('r-t').setAttribute('aria-valuetext', t + ' tickets'); R('r-p').setAttribute('aria-valuetext', inr(p)); R('r-e').setAttribute('aria-valuetext', e + (e === 1 ? ' event' : ' events')); R('r-c').setAttribute('aria-valuetext', c + '%');
     const gross = t * p, them = gross * (1 - c / 100);
     tween(R('v-them'), them, inr); tween(R('v-us'), gross, inr); tween(R('v-gain'), (gross - them) * e * 12, inr);
     R('v-sum').textContent = t + ' × ' + inr(p) + ' ='; R('v-tot').textContent = inr(gross); R('g-1').textContent = inr(gross - them); R('g-e').textContent = e + (e === 1 ? ' event' : ' events'); R('g-m').textContent = inr((gross - them) * e); R('v-pc').textContent = c + '%'; R('v-cut').textContent = '− ' + inr(gross - them); R('f-p').textContent = inr(p); R('f-c').textContent = c + '%'; R('f-l').textContent = inr(p * c / 100); R('f-g').textContent = inr(p * .05); R('f-t').textContent = inr(p * 1.05);
