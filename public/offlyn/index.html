@@ -15,7 +15,11 @@
 <meta property="og:description" content="The pitch I sent for a role at Offlyn. Flip the switch and try the two tools.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='6' width='32' height='20' rx='10' fill='%236D3BFC'/%3E%3Ccircle cx='22' cy='16' r='7' fill='%23CDF56B'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<script>try { if (sessionStorage.getItem('offlyn-intro') || location.hash) document.documentElement.classList.add('seen'); } catch (e) {}</script>
+<script>
+/* safety net: if the page's script fails before the intro starts, drop the intro and show everything */
+addEventListener('error', () => { if (!window.pageStarted) document.documentElement.classList.add('bare', 'no-intro'); });
+try { if (sessionStorage.getItem('offlyn-intro') || location.hash) document.documentElement.classList.add('seen'); } catch (e) {}
+</script>
 <style>
 /* Inter and Instrument Serif, SIL Open Font License 1.1 */
 @font-face { font-family: 'Inter'; src: url(fonts/inter.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
@@ -37,7 +41,10 @@ a { color: inherit; }
 /* ───────── cold open: rapid-fire cuts ───────── */
 .open { position: fixed; inset: 0; z-index: 100; background: var(--ink); display: grid; place-items: center; overflow: hidden; transition: clip-path .55s cubic-bezier(.8,0,.2,1); clip-path: inset(0 0 0 0); }
 .open.gone { clip-path: inset(0 0 100% 0); pointer-events: none; }
-.seen .open { display: none; }
+.seen .open, .no-intro .open { display: none; }
+.no-intro body.lock { overflow: visible; overflow-x: hidden; }
+.bare :is(.rv, .pl h3, .pl-with, .ask, .give li, .give li::before, .mx, .pr) { opacity: 1 !important; transform: none !important; }
+.bare .give li::before { transform: none !important; }
 .beat { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 6vw; opacity: 0; font-size: clamp(44px, 10vw, 150px); font-weight: 900; letter-spacing: -.055em; line-height: .92; }
 .beat.in { opacity: 1; animation: whip .26s cubic-bezier(.2,.9,.2,1) both; }
 .beat.out { opacity: 0; animation: whipOut .14s ease-in both; }
@@ -753,10 +760,21 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   $('#again').addEventListener('click', () => { replay = true; playOpen(); });
 
   addEventListener('beforeprint', () => { if (!on) set(true, false, true); });
+  /* first visit plays the intro; after that, and on links to a section, go straight to the page */
+  if (root.classList.contains('seen')) { open.classList.add('gone'); open.inert = true; body.classList.remove('lock'); set(true, false, true); }
+  else playOpen();
+  window.pageStarted = true;
+
+  /* each part below runs on its own: if one breaks, it is logged and the rest still work */
+  const R = id => document.getElementById(id), inr = v => '₹' + Math.round(v).toLocaleString('en-IN');
+  const part = (name, run) => { try { run(); } catch (e) { console.error('Offlyn page:', name, e); root.classList.add('bare'); } };
+
+  part('copy email', () => {
   $('#copy').addEventListener('click', async e => {
     const b = e.currentTarget, mail = 'alishachaudhari11@gmail.com'; let ok = false;
     try { await navigator.clipboard.writeText(mail); ok = true; } catch (x) {}
     b.textContent = ok ? 'Email copied ✓' : mail; if (ok) setTimeout(() => { b.textContent = 'Copy email'; }, 2500);
+  });
   });
 
   /* ── reveals + count-ups ── */
@@ -765,6 +783,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   document.querySelectorAll('.rv, #fuse').forEach(el => io.observe(el));
 
   /* ── offer: coverage meter + journey line ── */
+  part('offers', () => {
   const covbar = $('#covbar'), covn = $('#covn'), pls = [...document.querySelectorAll('.pl')];
   const colors = pls.map(p => p.style.getPropertyValue('--c'));
   covbar.innerHTML = colors.map(c => `<i style="--c:${c}"></i>`).join('');
@@ -776,9 +795,10 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   pls.forEach(p => pio.observe(p));
   const line = () => { const box = $('#pls').getBoundingClientRect(), k = (innerHeight * .6 - box.top) / box.height; $('#pls').style.setProperty('--fill', Math.max(0, Math.min(100, k * 100)).toFixed(1) + '%'); };
   addEventListener('scroll', line, { passive: true }); line();
+  });
 
   /* ── tool 1: gap finder ── */
-  const R = id => document.getElementById(id), inr = v => '₹' + Math.round(v).toLocaleString('en-IN');
+  part('gap finder', () => {
   const CATS = ['Supper clubs', 'Run clubs', 'Workshops', 'Game nights', 'Comedy', 'Sound baths'];
   const CITY = {
     'Bengaluru': ['Indiranagar', 'Koramangala', 'HSR Layout', 'Whitefield', 'JP Nagar'],
@@ -834,8 +854,10 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   R('reset').addEventListener('click', () => { picked.clear(); keep(); drawGrid(); drawDetail(); drawWeek(); });
   sel = bestCell(); drawGrid(); drawDetail(); drawWeek();
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { intro(); o.disconnect(); } }), { threshold: .3 }).observe(demo);
+  });
 
   /* ── tool 2: switch calculator ── */
+  part('calculator', () => {
   const money = v => Number.isInteger(v = Math.round(v * 100) / 100) ? inr(v) : '₹' + v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const F = { t: ['tickets', 1, 1000, 30], p: ['ticket price', 1, 50000, 1200], e: ['events a month', 1, 31, 2], c: ['commission', 0, 50, 10] }, KS = Object.keys(F);
   const val = Object.fromEntries(KS.map(k => [k, F[k][3]])); let sayT = null;
@@ -864,10 +886,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
     num.addEventListener('blur', () => { num.value = val[k]; fault(k, ''); }); /* leaving a wrong value puts the last good one back */
   });
   calc();
-
-  /* first visit plays the intro; after that, and on links to a section, go straight to the page */
-  if (root.classList.contains('seen')) { open.classList.add('gone'); open.inert = true; body.classList.remove('lock'); set(true, false, true); }
-  else playOpen();
+  });
 }
 </script>
 </body></html>
