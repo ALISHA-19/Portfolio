@@ -207,4 +207,6 @@ footer{background:#fff1e6}
 @media print{*{animation:none!important;transition:none!important}.open,.skipto,.top,.hint,.stops,.world,.city,.sun,.chips,#bub,.split,#jplay,.pre,.doit,.knobs input{display:none!important}body{overflow:visible;background:#fff}.trip,.stage,.scr{height:auto!important;min-height:0!important}.stage,.caps,.cap,.scene{position:static!important;width:auto;overflow:visible}.stage{padding:0 var(--pad);background:none!important}.stage::before{display:none}.cap{opacity:1;visibility:visible;transform:none;margin-bottom:20px;break-inside:avoid}.pop .w,.tag,#dl li{opacity:1!important}main>section{min-height:0!important;padding-top:20px!important;padding-bottom:20px!important}.offer,.scene,#rl li,#dl li,.board li{break-inside:avoid}.offer{box-shadow:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 html:not(.js) .sun{display:none}html:not(.js) #dl li{opacity:1}
 @media print{#v1{display:none}}
-.bye .ln{display:flex;justify-content:center;gap:8px 36px;width:auto}.bye .ln a{width:auto}
+.bye .ln{display:flex;flex-wrap:wrap;justify-content:center;gap:8px clamp(8px,3vw,36px);width:auto}.bye .ln a{width:auto}
+input[type=range]{touch-action:pan-y}
+@media(max-width:300px){.tag{zoom:.85}}
